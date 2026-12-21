@@ -6,7 +6,9 @@
 
 A desktop app that teaches you any topic properly, through the coding agent you already have. It finds where your understanding stops, plans a path from there to your goal, and teaches one concept at a time through your own reasoning, with your own files as the examples. Then TeachBack turns it around: you teach it all to a curious beginner, who asks why until your reasoning holds. Everything you learn joins your Atlas, a map of what you know and where each goal can go next.
 
-It runs on Claude Code, Codex or Antigravity, so there's no account, no API key and no Orbit server. Your goals, plans and chats stay in plain files on your computer.
+It runs on Claude Code, Codex or Antigravity, or on Gemini through your own Google Cloud API key. There's no Orbit account, login or server. Your goals, plans and chats stay in plain files on your computer.
+
+**Download:** [macOS](https://github.com/jagjotsingh244-source/orbit/releases/download/v0.11.0/Orbit-0.11.0-mac.zip) · [Windows](https://github.com/jagjotsingh244-source/orbit/releases/download/v0.11.0/Orbit-0.11.0-win.zip) ([how to install](#install))
 
 ## Code runs the app; the model is asked for judgment
 
@@ -233,7 +235,7 @@ I started from the coding agent people already pay for. Each model call is one h
 
 - **No key, no account, no server.** You use your existing subscription. There's nothing of mine between you and the model, and nothing to keep running.
 - **Your data stays local.** The only things that leave your computer are the prompts the CLI sends to its own provider.
-- **One app, three models.** Swapping Claude Code for Codex or Antigravity is a setting, not a rewrite. **Settings** also picks the model, from a dropdown of that CLI's models (or any name under Other…), and how hard it thinks; all three take the same five effort levels. Light jobs (reading pictures, outlining each concept, building the plan) run on a separate **light model**, Sonnet by default with Claude Code, thinking at most Medium, so they cost much less of your plan.
+- **One app, three models.** Swapping Claude Code for Codex or Antigravity is a setting, not a rewrite. (A fourth option, Google Vertex AI, is an API, not a CLI: see below.) **Settings** also picks the model, from a dropdown of that CLI's models (or any name under Other…), and how hard it thinks; all three take the same five effort levels. Light jobs (reading pictures, outlining each concept, building the plan) run on a separate **light model**, Sonnet by default with Claude Code, thinking at most Medium, so they cost much less of your plan.
 
 The cost is that a CLI is built to be an agent with tools, and a tutor shouldn't be one. So every call is locked down ([`src/main/cli/index.ts`](src/main/cli/index.ts)):
 
@@ -242,7 +244,9 @@ The cost is that a CLI is built to be an agent with tools, and a tutor shouldn't
 - **Antigravity** runs sandboxed, with deny rules set on every call for reading files, writing files, commands, MCP, page reading and downloads, because a user's own settings might auto-approve them.
 - Every call runs in a temp folder. The prompt and context go in through stdin, which also avoids Windows' command-line length limit. A call that runs over 10 minutes is stopped.
 
-Claude Code and Antigravity stream JSON events, so replies appear word by word as they're written. Before the first word, the window shows what the model is doing where the CLI says (Claude Code: thinking, searching the web, reading a page) and the seconds passed, so a long wait never looks stuck. The code rebuilds the text from the deltas and starts over when the model begins a new message after a tool call, because only the last message is the reply. Codex's headless mode only returns whole replies, so with Codex a reply appears all at once.
+**Google Vertex AI** is the one exception to "a CLI, not an API", for people who have Google Cloud credits but none of the three subscriptions. Pick it in **Settings** and paste your own Google Cloud API key. The app then calls Gemini itself (`gemini-4-hydrogen` unless you choose another model), billed to the key's Google Cloud project, so free-trial credits on that project are used first. The key is stored encrypted with your system's keychain, sent only to Google, and in a header rather than the URL. A call has no tools, except Google Search grounding while teaching. Pictures go inline in the request, replies stream, and the light model and thinking level work as with the CLIs. Settings makes one tiny call to check the key and model before saving them.
+
+Claude Code, Antigravity and Google Vertex AI stream their replies, so they appear word by word as they're written. Before the first word, the window shows what the model is doing where the CLI says (Claude Code: thinking, searching the web, reading a page) and the seconds passed, so a long wait never looks stuck. The code rebuilds the text from the deltas and starts over when the model begins a new message after a tool call, because only the last message is the reply. Codex's headless mode only returns whole replies, so with Codex a reply appears all at once.
 
 ### Context engineering: the app decides what the model sees
 
@@ -299,6 +303,25 @@ Atlas is `graph.json`, beside the goal folders. JSON is written to a temp file a
 ## Install and develop
 
 ### Install
+
+#### Download the app
+
+| System | Download |
+|---|---|
+| macOS (Apple silicon and Intel) | [Orbit-0.11.0-mac.zip](https://github.com/jagjotsingh244-source/orbit/releases/download/v0.11.0/Orbit-0.11.0-mac.zip) |
+| Windows (x64) | [Orbit-0.11.0-win.zip](https://github.com/jagjotsingh244-source/orbit/releases/download/v0.11.0/Orbit-0.11.0-win.zip) |
+
+Unzip it and open Orbit. There's no sign-up or login: it opens straight to a new goal. Each zip's SHA-256 is in [INSTALL.md](INSTALL.md#files).
+
+- **macOS:** drag **Orbit** into Applications. The app isn't code-signed yet, so the first time, right-click it and choose **Open**, then **Open** again. If macOS says it's damaged, run `xattr -dr com.apple.quarantine /Applications/Orbit.app` in Terminal.
+- **Windows:** unzip the `Orbit` folder anywhere and run `Orbit.exe`. If SmartScreen appears, choose **More info**, then **Run anyway**.
+
+Orbit needs one model to think with before it can answer. Open **Settings** and pick one:
+
+- **Claude Code, Codex or Antigravity**, if one is installed and signed in on this computer. Calls use that subscription.
+- **Google Vertex AI**, and paste a Google Cloud API key ([how to get one](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/start/api-keys)). Calls are billed to the key's Google Cloud project, free-trial credits first.
+
+#### Or let your coding agent install it
 
 Paste this into Claude Code, Codex or Antigravity:
 
