@@ -1,14 +1,14 @@
 // Electron main process: one window, and IPC over the goal-folder storage
 // and the probe, plan, teach and TeachBack phases.
-import { app, BrowserWindow, safeStorage, dialog, ipcMain, nativeImage, net, protocol, session, shell, type IpcMainInvokeEvent } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, nativeImage, net, protocol, session, shell, type IpcMainInvokeEvent } from 'electron';
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { copyFileSync, writeFileSync } from 'node:fs';
 import { basename, delimiter, dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Marked } from 'marked';
-import { type Cli, ask, checkGoogle, choose, clis, efforts, googleModel, isCli, models, okModel, useGoogle, version } from './cli/index.ts';
-import { addMessage, appChoice, appCli, appCliPath, appGoogleKey, carryOver, createGoal, saveGoogleKey, saveSettings, lastGoal, listGoals, oldRoot, openGoal, renameGoal, setLastGoal, defaultRoot as root } from './storage/index.ts';
+import { type Cli, ask, choose, clis, efforts, models, okModel, version } from './cli/index.ts';
+import { addMessage, appChoice, appCli, appCliPath, carryOver, createGoal, saveSettings, lastGoal, listGoals, oldRoot, openGoal, renameGoal, setLastGoal, defaultRoot as root } from './storage/index.ts';
 import { type Call, readProbe, recordAnswer, section } from './probe/index.ts';
 import { docs, filesNow, readable, setEyes } from './docs/index.ts';
 import { advance, changePlan, evidence, readPlan } from './plan/index.ts';
@@ -26,17 +26,10 @@ const cliPath = appCliPath(root);
 const onPath = (p: string) => { process.env.PATH = dirname(p) + delimiter + process.env.PATH; };
 if (cliPath) onPath(cliPath);
 choose(appChoice(root));
-// The Google key is kept encrypted with the OS keychain (safeStorage) and only opened here,
-// once the app is ready (safeStorage needs that).
-const openKey = () => {
-  const sealed = appGoogleKey(root);
-  try { return sealed && safeStorage.isEncryptionAvailable() ? safeStorage.decryptString(Buffer.from(sealed, 'base64')) : ''; } catch { return ''; }
-};
-app.whenReady().then(() => useGoogle({ key: openKey() }));
 
 // Settings (DECISION-4ec04257). On macOS and Linux the CLI's full path comes from the
 // learner's own shell, as INSTALL.md does, since an app opened from the Dock has a bare PATH.
-const cliName: Record<Cli, string> = { claude: 'Claude Code', codex: 'Codex', agy: 'Antigravity', google: 'Google Vertex AI' };
+const cliName: Record<Cli, string> = { claude: 'Claude Code', codex: 'Codex', agy: 'Antigravity' };
 const where = (cli: Cli) => new Promise<string | undefined>((resolve) => {
   if (process.platform === 'win32') return resolve(undefined);
   execFile(process.env.SHELL || '/bin/zsh', ['-ilc', `command -v ${cli}`], { timeout: 15_000 }, (_e, out) => {
@@ -45,26 +38,13 @@ const where = (cli: Cli) => new Promise<string | undefined>((resolve) => {
   });
 });
 ipcMain.handle('models', (_e, cli: Cli) => (clis.includes(cli) ? models(cli) : []));
-ipcMain.handle('save-settings', async (_e, s: { cli: Cli; model?: string; effort?: string; light?: string; key?: string }) => {
-  if (!clis.includes(s.cli)) throw new Error('Pick Claude Code, Codex, Antigravity or Google Vertex AI.');
+ipcMain.handle('save-settings', async (_e, s: { cli: Cli; model?: string; effort?: string; light?: string }) => {
+  if (!clis.includes(s.cli)) throw new Error('Pick Claude Code, Codex or Antigravity.');
   const model = String(s.model ?? '').trim();
   if (model && !okModel(model)) throw new Error('A model name has only letters, numbers and . - _ : / [ ]');
   const effort = efforts.find((x) => x === s.effort);
   const light = String(s.light ?? '').trim();
   if (light && light !== 'same' && !okModel(light)) throw new Error('A model name has only letters, numbers and . - _ : / [ ]');
-  if (!isCli(s.cli)) {
-    const key = String(s.key ?? '').trim();
-    if (key && !safeStorage.isEncryptionAvailable()) throw new Error("Can't store the key safely on this computer.");
-    if (key) useGoogle({ key });
-    try { await checkGoogle(model || googleModel); } catch (e) {
-      useGoogle({ key: openKey() }); // a key that failed is not kept
-      throw new Error(`Google Vertex AI didn't accept that. ${(e as Error).message}`);
-    }
-    if (key) saveGoogleKey(root, safeStorage.encryptString(key).toString('base64'));
-    saveSettings(root, { cli: s.cli, model: model || undefined, effort, light: light || undefined });
-    choose(appChoice(root));
-    return state();
-  }
   const path = await where(s.cli);
   if (path) onPath(path);
   try { await version(s.cli); } catch { throw new Error(`Can't run ${cliName[s.cli]}. Install it and sign in, then try again.`); }
@@ -79,7 +59,7 @@ function state(current = lastGoal(root)) {
   const probe = current ? readProbe({ root, slug: current }) : undefined;
   const plan = current ? readPlan({ root, slug: current }) : undefined;
   return {
-    goals: listGoals(root).map(({ slug, goal }) => ({ slug, goal, ...summary(slug) })), ideas: ideaCount(root), current, cli: appCli(root), ...appChoice(root), googleKey: !!appGoogleKey(root), busy: current ? busy.has(current) : false,
+    goals: listGoals(root).map(({ slug, goal }) => ({ slug, goal, ...summary(slug) })), ideas: ideaCount(root), current, cli: appCli(root), ...appChoice(root), busy: current ? busy.has(current) : false,
     ...(current ? openGoal(root, current) : {}),
     probe: probe && { total: probe.questions.length, answers: probe.answers,
       questions: probe.questions.map((q, i) => (i < probe.answers.length ? q : { ...q, answer: undefined })) },

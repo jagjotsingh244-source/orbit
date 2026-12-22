@@ -10,15 +10,12 @@
 // agy can still send a search query to Google (its own provider) without `web`.
 // `onText` gets the reply so far as it is written (NFR-7, DECISION-fdfca0d7):
 // claude and agy stream; codex's headless mode only returns the whole reply.
-// `google` is no CLI: the app calls Gemini on Google Vertex AI itself with the
-// learner's own API key (askGoogle below), billed to that key's Google Cloud project.
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
-export type Cli = 'claude' | 'codex' | 'agy' | 'google';
-export const clis: Cli[] = ['claude', 'codex', 'agy', 'google'];
-export const isCli = (cli: Cli) => cli !== 'google'; // a program to find and run
+export type Cli = 'claude' | 'codex' | 'agy';
+export const clis: Cli[] = ['claude', 'codex', 'agy'];
 
 // The learner's model and thinking level (Settings, DECISION-4ec04257), one for every
 // call; unset means the CLI's own default. All three CLIs take the same levels.
@@ -136,81 +133,7 @@ function grow(e: any, live: { text: string; step?: number }): boolean {
   return true;
 }
 
-// Google Vertex AI with the learner's API key (express mode, or a key bound to a
-// service account in a billed project). The key goes in a header, never the URL. `web` turns on Google
-// Search grounding, the job the CLIs' web tools do; no other tool is offered. Pictures go inline.
-export const googleModel = 'gemini-4-hydrogen';
-const google = { key: '', base: 'https://aiplatform.googleapis.com' };
-export function useGoogle(o: { key?: string; base?: string }): void {
-  if (o.key !== undefined) google.key = o.key;
-  if (o.base) google.base = o.base.replace(/\/$/, '');
-}
-const level: Record<Effort, string> = { low: 'low', medium: 'medium', high: 'high', xhigh: 'high', max: 'high' };
-export function googleBody(text: string, { web = false, images = [] as string[], effort = undefined as Effort | undefined, extra = {} as object } = {}) {
-  const pictures = images.map((i) => ({ inlineData: { mimeType: /\.jpe?g$/i.test(i) ? 'image/jpeg' : 'image/png', data: readFileSync(i).toString('base64') } }));
-  return {
-    contents: [{ role: 'user', parts: [...pictures, { text }] }],
-    ...(web ? { tools: [{ googleSearch: {} }] } : {}),
-    generationConfig: { ...(effort ? { thinkingConfig: { thinkingLevel: level[effort] } } : {}), ...extra },
-  };
-}
-const googleUrl = (model: string, stream: boolean) =>
-  `${google.base}/v1/publishers/google/models/${encodeURIComponent(model)}:${stream ? 'streamGenerateContent?alt=sse' : 'generateContent'}`;
-const googlePost = (model: string, stream: boolean, body: object, timeoutMs: number) => fetch(googleUrl(model, stream), {
-  method: 'POST', signal: AbortSignal.timeout(timeoutMs),
-  headers: { 'content-type': 'application/json', 'x-goog-api-key': google.key }, body: JSON.stringify(body),
-});
-async function googleFail(r: Response): Promise<never> {
-  const body = await r.text();
-  let msg = body.trim().slice(0, 500);
-  try { const j = JSON.parse(body); msg = (Array.isArray(j) ? j[0] : j)?.error?.message ?? msg; } catch {}
-  // What Google says to an ordinary (AIza…) key; Vertex AI takes only keys bound to a service account.
-  if (/API keys are not supported/i.test(msg)) msg = 'This kind of API key does not work with Vertex AI. Create one bound to a service account in Google Cloud (it starts with "AQ.").';
-  throw new Error(`Google Vertex AI ${r.status}: ${msg || r.statusText}`);
-}
-async function askGoogle({ prompt, context, web, images = [], light, timeoutMs = 600_000, onText, onStep }: Ask): Promise<string> {
-  if (!google.key) throw new Error('Google Vertex AI: no API key. Add one in Settings.');
-  const { model, effort } = light ? lightChoice('google') : choice;
-  onStep?.(web ? 'searching' : 'thinking');
-  const r = await googlePost(model || googleModel, true, googleBody(context ? `${context}\n\n${prompt}` : prompt, { web, images, effort }), timeoutMs);
-  if (!r.ok || !r.body) return googleFail(r);
-  let text = '', buf = '', finish = '';
-  const decoder = new TextDecoder();
-  const take = (line: string) => {
-    if (!line.startsWith('data:')) return;
-    let e: any;
-    try { e = JSON.parse(line.slice(5)); } catch { return; }
-    if (e.error) throw new Error(`Google Vertex AI: ${e.error.message ?? 'error'}`);
-    const c = e.candidates?.[0];
-    if (c?.finishReason) finish = c.finishReason;
-    // Thought summaries are not part of the reply.
-    const bit = (c?.content?.parts ?? []).filter((p: any) => !p.thought && typeof p.text === 'string').map((p: any) => p.text).join('');
-    if (!bit) return;
-    if (!text) onStep?.('writing');
-    text += bit;
-    onText?.(text);
-  };
-  for await (const chunk of r.body as any as AsyncIterable<Uint8Array>) {
-    const lines = (buf + decoder.decode(chunk, { stream: true })).split(/\r?\n/);
-    buf = lines.pop()!;
-    lines.forEach(take);
-  }
-  take(buf);
-  if (!text.trim()) throw new Error(`Google Vertex AI: no reply${finish ? ` (${finish})` : ''}`);
-  return text.trim();
-}
-// Settings' check that the key and model work: the smallest call there is.
-export async function checkGoogle(model = choice.model || googleModel): Promise<void> {
-  if (!google.key) throw new Error('Add your Google Cloud API key.');
-  const r = await googlePost(model, false, googleBody('Reply with OK.', { extra: { maxOutputTokens: 16 } }), 30_000);
-  if (!r.ok) await googleFail(r);
-}
-
-export function ask(o: Ask): Promise<string> {
-  return o.cli === 'google' ? askGoogle(o) : askCli(o);
-}
-
-function askCli({ cli, prompt, context, web, images = [], light, timeoutMs = 600_000, onText, onStep }: Ask): Promise<string> {
+export function ask({ cli, prompt, context, web, images = [], light, timeoutMs = 600_000, onText, onStep }: Ask): Promise<string> {
   if (images.length && cli === 'agy') return Promise.reject(new Error(noPictures));
   // Windows npm installs of claude/codex are .cmd shims, which need a shell;
   // quote every arg (Windows paths cannot contain '"') so the empty
@@ -264,7 +187,6 @@ export const version = (cli: Cli) => run(cli, ['--version']).then((v) => v.trim(
 // Models to suggest in Settings; any other name can be typed. Claude Code has no
 // list command, so its aliases, which always mean the latest of each.
 export async function models(cli: Cli): Promise<string[]> {
-  if (cli === 'google') return []; // Settings offers the default (googleModel) and Other…
   if (cli === 'claude') return ['fable', 'opus', 'sonnet', 'haiku'];
   try {
     if (cli === 'agy') return (await run(cli, ['models'])).split('\n').filter((l) => l.includes('\t')).map((l) => l.split('\t')[0].trim()).filter(okModel);

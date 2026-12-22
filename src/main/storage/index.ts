@@ -1,7 +1,7 @@
 // One local folder per learning goal (FR-16, DECISION-2a74db7c). Every learner
 // message is appended to chat.jsonl the moment it is sent, and app.json names
 // the open goal, so reopening resumes exactly there (FR-17, NFR-2, AC-6).
-//   <root>/app.json                { lastGoal, cli, cliPath, model, effort, light, googleKey (encrypted) }
+//   <root>/app.json                { lastGoal, cli, cliPath }
 //   <root>/knowledge.json          concepts kept from deleted goals (src/main/knowledge)
 //   <root>/<slug>/goal.json         { title, name?, color, phase, createdAt }
 //   <root>/<slug>/chat.jsonl        one Message per line
@@ -151,11 +151,4 @@ export function saveSettings(root: string, s: { cli: Cli; cliPath?: string } & C
   mkdirSync(root, { recursive: true });
   const { cliPath, ...rest } = app(root);
   writeJson(join(root, 'app.json'), { ...rest, cli: s.cli, ...(s.cliPath ? { cliPath: s.cliPath } : {}), model: s.model ?? '', effort: s.effort ?? '', light: s.light ?? '' });
-}
-// The Google Cloud API key, already encrypted by the main process (Electron safeStorage);
-// this module never sees it in plain text.
-export const appGoogleKey = (root: string): string | undefined => app(root).googleKey || undefined;
-export function saveGoogleKey(root: string, sealed: string): void {
-  mkdirSync(root, { recursive: true });
-  writeJson(join(root, 'app.json'), { ...app(root), googleKey: sealed });
 }

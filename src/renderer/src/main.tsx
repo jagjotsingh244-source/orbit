@@ -25,7 +25,7 @@ import logoUrl from './logo.svg';
 
 type Shown = Omit<Question, 'answer'> & { answer?: Question['answer'] };
 interface State {
-  goals: { slug: string; goal: Goal; done: number; total: number; reached: boolean }[]; ideas: number; current?: string; cli: string; model?: string; effort?: string; light?: string; googleKey?: boolean; goal?: Goal; chat?: Message[];
+  goals: { slug: string; goal: Goal; done: number; total: number; reached: boolean }[]; ideas: number; current?: string; cli: string; model?: string; effort?: string; light?: string; goal?: Goal; chat?: Message[];
   probe?: { total: number; answers: Answer[]; questions: Shown[] }; plan?: Plan;
   // concept: plan index being taught, -1 when none; parts: its parts and the one taught now (prompts/outline.md);
   // outlines: each concept's part names, null before it is outlined
@@ -50,7 +50,7 @@ declare global {
     installUpdate(): Promise<void>; onUpdateProgress(f: (share: number) => void): () => void;
     sideChat(slug: string, at: number): Promise<Turn[]>; sideAsk(slug: string, at: number, question: string): Promise<Turn[]>;
     onSidePartial(f: (slug: string, at: number, text: string) => void): () => void;
-    models(cli: string): Promise<string[]>; saveSettings(s: { cli: string; model: string; effort: string; light: string; key?: string }): Promise<State>;
+    models(cli: string): Promise<string[]>; saveSettings(s: { cli: string; model: string; effort: string; light: string }): Promise<State>;
   } }
 }
 
@@ -682,15 +682,13 @@ function Sure({ value, onChange, small }: { value: number; onChange(i: number): 
 // typed under Other…) and thinking level.
 const other = '\u0000other';
 const modelName = (m: string) => (/^(fable|opus|sonnet|haiku)$/.test(m) ? `${short(m)} (latest)` : m);
-const providers = [['claude', 'Claude Code'], ['codex', 'Codex'], ['agy', 'Antigravity'], ['google', 'Google Vertex AI']];
+const providers = [['claude', 'Claude Code'], ['codex', 'Codex'], ['agy', 'Antigravity']];
 const thinking = [['', 'CLI default'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['xhigh', 'Extra high'], ['max', 'Max']];
 function SettingsPanel({ s, onClose, onSaved }: { s: State; onClose(): void; onSaved(n: State): void }) {
   const [cli, setCli] = useState(s.cli);
   const [model, setModel] = useState(s.model ?? '');
   const [effort, setEffort] = useState(s.effort ?? '');
   const [light, setLight] = useState(s.light ?? ''); // '' = the suggestion (Sonnet with Claude Code), 'same' = the main model
-  const [key, setKey] = useState(''); // Google only: a new key; empty keeps the saved one
-  const google = cli === 'google';
   const [list, setList] = useState<string[]>([]);
   const [typing, setTyping] = useState(false); // Other…: a model name the list does not have
   const [saving, setSaving] = useState(false);
@@ -698,7 +696,7 @@ function SettingsPanel({ s, onClose, onSaved }: { s: State; onClose(): void; onS
   useEffect(() => { setList([]); window.api.models(cli).then(setList).catch(() => {}); }, [cli]);
   const save = async () => {
     setSaving(true); setError(undefined);
-    try { onSaved(await window.api.saveSettings({ cli, model, effort, light, ...(google && key.trim() ? { key: key.trim() } : {}) })); }
+    try { onSaved(await window.api.saveSettings({ cli, model, effort, light })); }
     catch (e) { setError(String((e as Error).message).replace(/^Error invoking remote method '[^']+': (Error: )?/, '')); setSaving(false); }
   };
   return (<>
@@ -712,20 +710,15 @@ function SettingsPanel({ s, onClose, onSaved }: { s: State; onClose(): void; onS
           {providers.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
       </label>
-      {google && <label>API key
-        <input type="password" value={key} autoComplete="off" spellCheck={false} placeholder={s.googleKey ? 'Saved (type a new one to replace it)' : 'Your Google Cloud API key'}
-          onChange={(e) => setKey(e.target.value)} />
-      </label>}
-      {google && <p className="why">Calls go straight to Gemini on Google Vertex AI and are billed to the key's Google Cloud project. Use a key bound to a service account (it starts with AQ.). The key is stored encrypted on this computer and sent only to Google.</p>}
       <label>Model
         <select value={typing ? other : model} onChange={(e) => { const v = e.target.value; setTyping(v === other); if (v !== other) setModel(v); }}>
-          <option value="">{google ? 'Gemini 4 Hydrogen (default)' : 'CLI default'}</option>
+          <option value="">CLI default</option>
           {[...new Set([...list, ...(model && !typing && !list.includes(model) ? [model] : [])])].map((m) => <option key={m} value={m}>{modelName(m)}</option>)}
           <option value={other}>Other…</option>
         </select>
       </label>
       {typing && <label>Model name
-        <input value={model} autoFocus placeholder={google ? 'The Gemini model ID, e.g. gemini-4-hydrogen' : "The model's name, as the CLI knows it"} spellCheck={false} onChange={(e) => setModel(e.target.value)} />
+        <input value={model} autoFocus placeholder="The model's name, as the CLI knows it" spellCheck={false} onChange={(e) => setModel(e.target.value)} />
       </label>}
       <label>Thinking
         <select value={effort} onChange={(e) => setEffort(e.target.value)}>
