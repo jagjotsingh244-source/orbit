@@ -8,7 +8,7 @@ A desktop app that teaches you any topic properly, through the coding agent you 
 
 It runs on Claude Code, Codex or Antigravity, or on Gemini through your own Google Cloud API key. There's no Orbit account, login or server. Your goals, plans and chats stay in plain files on your computer.
 
-**Download:** [macOS](https://github.com/jagjotsingh244-source/orbit/releases/download/v0.11.0/Orbit-0.11.0-mac.zip) · [Windows](https://github.com/jagjotsingh244-source/orbit/releases/download/v0.11.0/Orbit-0.11.0-win.zip) ([how to install](#install))
+**Download:** [macOS](https://github.com/jagjotsingh244-source/orbit/releases/download/v0.12.0/Orbit-0.12.0-mac.zip) · [Windows](https://github.com/jagjotsingh244-source/orbit/releases/download/v0.12.0/Orbit-0.12.0-win.zip) ([how to install](#install))
 
 ## Code runs the app; the model is asked for judgment
 
@@ -308,8 +308,8 @@ Atlas is `graph.json`, beside the goal folders. JSON is written to a temp file a
 
 | System | Download |
 |---|---|
-| macOS (Apple silicon and Intel) | [Orbit-0.11.0-mac.zip](https://github.com/jagjotsingh244-source/orbit/releases/download/v0.11.0/Orbit-0.11.0-mac.zip) |
-| Windows (x64) | [Orbit-0.11.0-win.zip](https://github.com/jagjotsingh244-source/orbit/releases/download/v0.11.0/Orbit-0.11.0-win.zip) |
+| macOS (Apple silicon and Intel) | [Orbit-0.12.0-mac.zip](https://github.com/jagjotsingh244-source/orbit/releases/download/v0.12.0/Orbit-0.12.0-mac.zip) |
+| Windows (x64) | [Orbit-0.12.0-win.zip](https://github.com/jagjotsingh244-source/orbit/releases/download/v0.12.0/Orbit-0.12.0-win.zip) |
 
 Unzip it and open Orbit. There's no sign-up or login: it opens straight to a new goal. Each zip's SHA-256 is in [INSTALL.md](INSTALL.md#files).
 
@@ -326,7 +326,7 @@ Orbit needs one model to think with before it can answer. Open **Settings** and 
 Paste this into Claude Code, Codex or Antigravity:
 
 ```text
-Install Orbit by following https://raw.githubusercontent.com/jagjotsingh244-source/orbit/v0.11.0/INSTALL.md
+Install Orbit by following https://raw.githubusercontent.com/jagjotsingh244-source/orbit/v0.12.0/INSTALL.md
 ```
 
 The agent shows you the steps in plain text and asks before it runs anything. It downloads the release for macOS or Windows, checks its SHA-256, installs the app for your user only and connects it to the CLI you pasted the link into. [INSTALL.md](INSTALL.md) is short enough to read first.
