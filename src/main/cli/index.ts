@@ -136,8 +136,8 @@ function grow(e: any, live: { text: string; step?: number }): boolean {
   return true;
 }
 
-// Google Vertex AI with the learner's API key (express mode, or a key from a billed project whose
-// free-trial credits pay for it). The key goes in a header, never the URL. `web` turns on Google
+// Google Vertex AI with the learner's API key (express mode, or a key bound to a
+// service account in a billed project). The key goes in a header, never the URL. `web` turns on Google
 // Search grounding, the job the CLIs' web tools do; no other tool is offered. Pictures go inline.
 export const googleModel = 'gemini-4-hydrogen';
 const google = { key: '', base: 'https://aiplatform.googleapis.com' };
@@ -164,6 +164,8 @@ async function googleFail(r: Response): Promise<never> {
   const body = await r.text();
   let msg = body.trim().slice(0, 500);
   try { const j = JSON.parse(body); msg = (Array.isArray(j) ? j[0] : j)?.error?.message ?? msg; } catch {}
+  // What Google says to an ordinary (AIza…) key; Vertex AI takes only keys bound to a service account.
+  if (/API keys are not supported/i.test(msg)) msg = 'This kind of API key does not work with Vertex AI. Create one bound to a service account in Google Cloud (it starts with "AQ.").';
   throw new Error(`Google Vertex AI ${r.status}: ${msg || r.statusText}`);
 }
 async function askGoogle({ prompt, context, web, images = [], light, timeoutMs = 600_000, onText, onStep }: Ask): Promise<string> {

@@ -19,6 +19,10 @@ before(async () => {
       const body = JSON.parse(raw);
       seen.push({ url: req.url!, key: String(req.headers['x-goog-api-key']), body });
       const text = body.contents[0].parts.at(-1).text;
+      if (req.headers['x-goog-api-key'] === 'AIza') {
+        res.writeHead(401, { 'content-type': 'application/json' });
+        return res.end(JSON.stringify({ error: { code: 401, message: 'API keys are not supported by this API. Expected OAuth2 access token' } }));
+      }
       if (req.headers['x-goog-api-key'] !== 'good') {
         res.writeHead(400, { 'content-type': 'application/json' });
         return res.end(JSON.stringify({ error: { code: 400, message: 'API key not valid.' } }));
@@ -78,6 +82,8 @@ test('google: a bad key, an empty reply or no key is an error', async () => {
   useGoogle({ key: 'bad' });
   await assert.rejects(ask({ cli: 'google', prompt: 'Q' }), /400: API key not valid/);
   await assert.rejects(checkGoogle(), /API key not valid/);
+  useGoogle({ key: 'AIza' });
+  await assert.rejects(checkGoogle(), /bound to a service account/);
   useGoogle({ key: 'good' });
   await checkGoogle();
   await assert.rejects(ask({ cli: 'google', prompt: 'EMPTY' }), /no reply \(SAFETY\)/);

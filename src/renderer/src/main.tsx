@@ -716,7 +716,7 @@ function SettingsPanel({ s, onClose, onSaved }: { s: State; onClose(): void; onS
         <input type="password" value={key} autoComplete="off" spellCheck={false} placeholder={s.googleKey ? 'Saved (type a new one to replace it)' : 'Your Google Cloud API key'}
           onChange={(e) => setKey(e.target.value)} />
       </label>}
-      {google && <p className="why">Calls go straight to Gemini on Google Vertex AI and are billed to the key's Google Cloud project, free-trial credits first. The key is stored encrypted on this computer and sent only to Google.</p>}
+      {google && <p className="why">Calls go straight to Gemini on Google Vertex AI and are billed to the key's Google Cloud project. Use a key bound to a service account (it starts with AQ.). The key is stored encrypted on this computer and sent only to Google.</p>}
       <label>Model
         <select value={typing ? other : model} onChange={(e) => { const v = e.target.value; setTyping(v === other); if (v !== other) setModel(v); }}>
           <option value="">{google ? 'Gemini 4 Hydrogen (default)' : 'CLI default'}</option>
