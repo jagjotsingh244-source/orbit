@@ -40,7 +40,8 @@ test('an older copy is moved aside, never force-deleted (Codex refuses rm -rf, A
 });
 
 test('connect only names the CLIs the app supports', () => {
-  assert.match(read('src/main/cli/index.ts'), /type Cli = 'claude' \| 'codex' \| 'agy';/);
+  // google is no CLI: its key goes in Settings, so the install never connects it.
+  assert.match(read('src/main/cli/index.ts'), /type Cli = 'claude' \| 'codex' \| 'agy' \| 'google';/);
   assert.match(doc, /`claude` \(Claude Code\), `codex` \(Codex\) or `agy` \(Antigravity\)/);
 });
 

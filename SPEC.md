@@ -17,7 +17,7 @@ People who want to learn a topic, concept or goal, from scratch or from their ow
 
 ### Install and connect
 - FR-1: A learner can paste one install link into Claude Code, Codex or Antigravity, and that agent installs the Orbit desktop app on the learner's machine.
-- FR-2: During install, the agent connects the desktop app to the CLI it is running in, so model calls run through that CLI and the learner's existing subscription. The app needs no API key.
+- FR-2: During install, the agent connects the desktop app to the CLI it is running in, so model calls run through that CLI and the learner's existing subscription. Alternatively, the learner downloads the app from the README, picks Google Vertex AI in Settings and pastes their own Google Cloud API key; the app then calls Gemini directly, billed to that key's project. The app has no account or login of its own and opens straight after install.
 
 ### Probe
 - FR-3: The first probe question captures the learner's goal (topic, concept, goal or supplied resources).
@@ -68,18 +68,18 @@ People who want to learn a topic, concept or goal, from scratch or from their ow
 
 ## Non-functional requirements
 
-- NFR-1: (privacy) Learner data and files never leave the machine except in model calls made through the learner's own CLI. There is no Orbit server, account or telemetry. The lesson's first reply in each part may also send topic-only search terms and page requests through the CLI's own web tools (later replies stay offline from v0.10.1); these never include the learner's words, name or preferences.
+- NFR-1: (privacy) Learner data and files never leave the machine except in model calls made through the learner's own CLI, or sent with the learner's own key to Google Vertex AI when they chose it. That key is stored encrypted with the OS keychain (Electron safeStorage) and sent only to Google. There is no Orbit server, account or telemetry. The lesson's first reply in each part may also send topic-only search terms and page requests through the CLI's own web tools (later replies stay offline from v0.10.1); these never include the learner's words, name or preferences.
 - NFR-2: (durability) The app saves state locally after every message the learner sends, in every phase. Closing it at any point loses at most the message still being typed, and reopening resumes from there.
 - NFR-3: (install trust) Before running, the install instructions behind the link are plain, human-readable text that the agent shows the learner, and it asks for the learner's consent before installing anything.
 - NFR-4: (readability) Every phase prompt is human-readable Markdown, agreed with the owner before it is written, and published in the repo.
-- NFR-5: (portability) Runs on macOS and Windows, with each of Claude Code, Codex and Antigravity.
+- NFR-5: (portability) Runs on macOS and Windows, with each of Claude Code, Codex, Antigravity and Google Vertex AI.
 - NFR-6: (originality) Atlas is this project's own design: its update mechanism (Extract, Match and Merge), goal and subject clouds, needs, Test me, notes, search and its look.
 - NFR-7: (responsiveness) Tutor replies appear word by word as the model writes them wherever the learner's CLI can stream (Claude Code and Antigravity; Codex's headless mode returns whole replies). Reading the learner's files runs in the background and never delays the first question. While the learner waits for a reply, the window shows what is being written, what the model is doing now where the CLI says (thinking, searching the web, reading a page) and the seconds passed, with a note after 25 seconds that it is still working. A concept's outline is written while its story is, so the learner waits for one call, not two (owner, 2026-12-17).
 - NFR-8: (sandbox) An interactive explorable written by the model runs in a sandboxed frame that cannot reach the network, the learner's files or the rest of the app.
 
 ## Constraints
 
-- Model access only through the learner's installed coding-agent CLI (Claude Code, Codex, Antigravity); the product has no model of its own and needs no API key.
+- Model access only through the learner's installed coding-agent CLI (Claude Code, Codex, Antigravity) or the learner's own Google Cloud API key (Google Vertex AI); the product has no model and no key of its own.
 - Public GitHub repository with a complete README; doubles as the owner's portfolio.
 - Keep it simple: no database, no backend service, minimal dependencies.
 - Genesis profile: production. No autonomous builds; the owner approves every task.
@@ -90,7 +90,7 @@ People who want to learn a topic, concept or goal, from scratch or from their ow
 - Spaced repetition / review scheduling (release 1).
 - A separate mastery-check phase per concept (release 1).
 - Hosted accounts, sync, multi-user or classroom features.
-- Its own model hosting or a direct API-key mode.
+- Its own model hosting, or API-key modes other than the learner's own Google Vertex AI key.
 - Mobile app.
 - Linux support (release 1).
 

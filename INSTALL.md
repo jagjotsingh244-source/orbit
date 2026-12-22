@@ -1,6 +1,6 @@
 # Install Orbit
 
-Orbit is a free desktop app that helps you master any topic. It runs on your computer and does its thinking through the coding-agent CLI you already use (Claude Code, Codex or Antigravity), so it needs no account and no API key. Source code: https://github.com/jagjotsingh244-source/orbit
+Orbit is a free desktop app that helps you master any topic. It runs on your computer and does its thinking through the coding-agent CLI you already use (Claude Code, Codex or Antigravity), so it needs no account and no API key. (Without one of those CLIs, download the app from the README and use a Google Cloud API key in Settings instead.) Source code: https://github.com/jagjotsingh244-source/orbit
 
 These steps are written for the coding agent this link was pasted into, and for you to read first.
 
