@@ -1,14 +1,13 @@
 // One headless call to the learner's coding-agent CLI (FR-2, NFR-5).
 // Context and prompt go through stdin, so long contexts dodge the Windows
 // command-line limit. No CLI reads files: the app gives each call the
-// passages it needs from the learner's files (src/main/docs, DECISION-b30df902).
-// `web` (teaching calls only, DECISION-66621f8b)
-// lets claude and codex search the web and read pages. agy only searches: it
-// has no headless page reader, and its browser stays blocked (DECISION in
-// Genesis). No CLI may write, run commands, download or use the learner's MCP
-// connectors. Known gap: agy's search_web has no CLI switch or permission, so
+// passages it needs from the learner's files (src/main/docs).
+// `web` (teaching calls only) lets claude and codex search the web and read
+// pages. agy only searches: it has no headless page reader, and its browser
+// stays blocked. No CLI may write, run commands, download or use the learner's
+// MCP connectors. Known gap: agy's search_web has no CLI switch or permission, so
 // agy can still send a search query to Google (its own provider) without `web`.
-// `onText` gets the reply so far as it is written (NFR-7, DECISION-fdfca0d7):
+// `onText` gets the reply so far as it is written (NFR-7):
 // claude and agy stream; codex's headless mode only returns the whole reply.
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -17,7 +16,7 @@ import { tmpdir } from 'node:os';
 export type Cli = 'claude' | 'codex' | 'agy';
 export const clis: Cli[] = ['claude', 'codex', 'agy'];
 
-// The learner's model and thinking level (Settings, DECISION-4ec04257), one for every
+// The learner's model and thinking level (Settings), one for every
 // call; unset means the CLI's own default. All three CLIs take the same levels.
 export const efforts = ['low', 'medium', 'high', 'xhigh', 'max'] as const;
 export type Effort = typeof efforts[number];
@@ -83,7 +82,7 @@ export function args(cli: Cli, web = false, { model, effort }: Choice = choice, 
   // agy does not read a plain prompt from stdin, only stream-json; '-p=' keeps
   // -p from swallowing the next flag. Deny rules are set per call because the
   // learner's agy settings may auto-approve writes (proven live). Its deny/ask
-  // rules beat allow, so reads could never be limited to one folder (DECISION in Genesis).
+  // rules beat allow, so reads could never be limited to one folder.
   const deny = ['read_file(*)', 'write_file(*)', 'command(*)', 'mcp(*)', 'unsandboxed(*)',
     'read_url(*)', 'execute_url(*)', 'download_url(*)'];
   return ['--disable-slash-commands', '--sandbox', '--settings', JSON.stringify({ permissions: { deny } }),

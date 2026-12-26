@@ -1,0 +1,23 @@
+# Every push: check the types and run all the tests, the sealed-frame test in the real app included.
+# The tests use a fake coding agent, so they make no model calls and need no keys.
+name: Checks
+on: push
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      # Electron needs a screen, and its sandbox helper needs root's ownership on Linux.
+      - run: |
+          sudo chown root:root node_modules/electron/dist/chrome-sandbox
+          sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
+          xvfb-run -a npm test

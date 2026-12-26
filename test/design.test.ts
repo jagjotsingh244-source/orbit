@@ -1,4 +1,4 @@
-// T1B: the agreed UI design is written down and covers every screen.
+// The agreed UI design is written down and covers every screen.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -23,7 +23,7 @@ test('the colour tokens in DESIGN.md are the ones the window uses', () => {
     const used = css.match(new RegExp(`--${name}:\\s*(#[0-9A-F]{6})`, 'i'))?.[1];
     if (used) assert.equal(used.toUpperCase(), value.toUpperCase(), name);
   }
-  assert.match(css, /--box:/, 'generated text sits in boxes (DECISION-0240f5b5)');
+  assert.match(css, /--box:/, 'generated text sits in boxes');
 });
 
 test('probe design keeps the AC-2 controls', () => {

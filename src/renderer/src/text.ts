@@ -37,7 +37,7 @@ export function tidy(md: string): string {
   return out.join('\n').replace(/^(```mermaid[ \t]*\n[ \t]*(?:flowchart|graph)[ \t]+)(TB|TD|BT|RL|LR)[A-Za-z]+[ \t]*$/gm, '$1$2');
 }
 
-// Formulas (DECISION-42c0fca4). Inline $…$ follows pandoc's rule, so money stays
+// Formulas. Inline $…$ follows pandoc's rule, so money stays
 // money: no space just inside the dollars, no digit right after the closing one
 // ("$5 and $10" is not a formula). $$…$$ is a display formula, on its own lines
 // or inside a sentence.

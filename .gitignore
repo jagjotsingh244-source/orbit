@@ -2,6 +2,5 @@
 node_modules/
 dist/
 out/
-.genesis/local/
 .claude/skills/
 skills-lock.json

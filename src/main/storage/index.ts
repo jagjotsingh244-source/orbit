@@ -1,8 +1,8 @@
-// One local folder per learning goal (FR-16, DECISION-2a74db7c). Every learner
+// One local folder per learning goal (FR-16). Every learner
 // message is appended to chat.jsonl the moment it is sent, and app.json names
 // the open goal, so reopening resumes exactly there (FR-17, NFR-2, AC-6).
 //   <root>/app.json                { lastGoal, cli, cliPath }
-//   <root>/knowledge.json          concepts kept from deleted goals (src/main/knowledge)
+//   <root>/graph.json              Atlas (src/main/knowledge)
 //   <root>/<slug>/goal.json         { title, name?, color, phase, createdAt }
 //   <root>/<slug>/chat.jsonl        one Message per line
 //   <root>/<slug>/resources/        learner files; read by the app only, never by a CLI
@@ -11,7 +11,10 @@
 //   <root>/<slug>/plan.md           the plan; ticked boxes are the only progress record
 //   <root>/<slug>/teaching.md       the learner's teaching preferences (src/main/teach)
 //   <root>/<slug>/images/           web images the tutor showed, saved once (src/main/teach)
-//   <root>/<slug>/final/            final challenge attempts and goal reports (src/main/final)
+//   <root>/<slug>/outlines/         what each concept's lesson must cover, and its parts (src/main/teach)
+//   <root>/<slug>/looks/            each page looked at, and what was read from it (src/main/docs)
+//   <root>/<slug>/teachback/        TeachBack rounds, marks and reports (src/main/teachback)
+//   <root>/<slug>/aside/            side questions about each message (src/main/aside)
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmdirSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
