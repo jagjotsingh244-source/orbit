@@ -47,7 +47,7 @@ declare global {
     note(id: string): Promise<string>; saveNote(id?: string, name?: string): Promise<boolean>; onGraph(f: () => void): () => void;
     onPartial(f: (slug: string, text: string) => void): () => void; onStep(f: (slug: string, step: string) => void): () => void;
     newVersion(): Promise<{ version: string; headline: string } | undefined>; onNewVersion(f: (v: { version: string; headline: string }) => void): () => void;
-    installUpdate(): Promise<void>; onUpdateProgress(f: (share: number) => void): () => void;
+    appVersion(): Promise<string>; installUpdate(): Promise<void>; onUpdateProgress(f: (share: number) => void): () => void;
     sideChat(slug: string, at: number): Promise<Turn[]>; sideAsk(slug: string, at: number, question: string): Promise<Turn[]>;
     onSidePartial(f: (slug: string, at: number, text: string) => void): () => void;
     models(cli: string): Promise<string[]>; saveSettings(s: { cli: string; model: string; effort: string; light: string }): Promise<State>;
@@ -70,8 +70,8 @@ const clarified = (chat: Message[]) => {
   return q >= 0 && chat.slice(q + 1).some((m) => m.role === 'learner');
 };
 
-// The app's mark: a moon in a drop of liquid glass, on a black tile (DECISION-moon-logo,
-// build/icon.svg; made by docs/brand/moon.mjs).
+// The app's mark: a moon in a drop of liquid glass, on a black tile
+// (build/icon.svg; made by docs/brand/moon.mjs).
 // A goal in the sidebar: its colour at the centre, the plan learned so far as an orbit around it.
 function Orb({ color, part, now, reached }: { color: string; part: number; now?: boolean; reached?: boolean }) {
   const r = 7.5, c = 2 * Math.PI * r;
@@ -264,7 +264,7 @@ function App() {
   // "Ask about this" under Orbit's messages in the plan and the lessons, never in the quiz or TeachBack.
   const ask = (i: number) => <div className="ask-row"><button className={'ask-side' + (side && side.slug === s.current && side.at === i ? ' on' : '')}
     onClick={() => setSide({ slug: s.current!, at: i })}><IconMessageQuestion size={14} stroke={1.8} />Ask about this</button></div>;
-  // One saved message. Every tutor message sits in a box (owner, DECISION-0240f5b5).
+  // One saved message. Every tutor message sits in a box (owner).
   const say = (m: Message, i: number) => {
     if (m.role === 'learner') return <p key={i} className="learner">{m.text}{m.sure && <small className="said-sure">{m.sure}</small>}</p>;
     // The plan shows once, at its latest message, as it stands; earlier plan messages are text.
@@ -678,7 +678,7 @@ function Sure({ value, onChange, small }: { value: number; onChange(i: number): 
     </div></div>);
 }
 
-// Settings (DECISION-4ec04257): which CLI runs every call, its model (from the CLI's own list, or
+// Settings: which CLI runs every call, its model (from the CLI's own list, or
 // typed under Other…) and thinking level.
 const other = '\u0000other';
 const modelName = (m: string) => (/^(fable|opus|sonnet|haiku)$/.test(m) ? `${short(m)} (latest)` : m);
@@ -693,6 +693,8 @@ function SettingsPanel({ s, onClose, onSaved }: { s: State; onClose(): void; onS
   const [typing, setTyping] = useState(false); // Other…: a model name the list does not have
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string>();
+  const [appVersion, setAppVersion] = useState('');
+  useEffect(() => { window.api.appVersion().then(setAppVersion).catch(() => {}); }, []);
   useEffect(() => { setList([]); window.api.models(cli).then(setList).catch(() => {}); }, [cli]);
   const save = async () => {
     setSaving(true); setError(undefined);
@@ -737,6 +739,7 @@ function SettingsPanel({ s, onClose, onSaved }: { s: State; onClose(): void; onS
       <p className="why">Reading pictures and handwriting, outlining each concept and building your plan. A lighter model does these well for much less of your plan, thinking at most Medium.</p>
       {error && <p className="error">{error}</p>}
       <button className="primary wide" disabled={saving} onClick={save}>{saving ? 'Checking…' : 'Save'}</button>
+      {appVersion && <p className="app-version">Orbit {appVersion}</p>}
     </aside>
   </>);
 }

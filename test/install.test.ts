@@ -57,15 +57,28 @@ test('the macOS connect block writes cli and cliPath and keeps lastGoal', { skip
 });
 
 test('README covers install, workflow and design choices, and links the pinned INSTALL.md (AC-8, NFR-6)', () => {
-  // Workflow under How it works, one section per step; design choices under Engineering decisions.
-  for (const h of ['How it works', 'Engineering decisions', 'Install and develop']) assert.match(readme, new RegExp(`^## ${h}$`, 'm'), h);
-  for (const h of ['Install', '1. Probe', '2. Plan', '3. Teaching', '4. TeachBack', '5. Atlas', 'Why a CLI', 'Context engineering'])
-    assert.match(readme, new RegExp(`^### ${h}`, 'm'), h);
+  // The product under How it works, one section per step; the design choices in ARCHITECTURE.md.
+  for (const h of ['How it works', 'Install', 'How it is built', 'Develop']) assert.match(readme, new RegExp(`^## ${h}$`, 'm'), h);
+  for (const h of ['1. Probe', '2. Plan', '3. Teaching', 'Side questions', '4. TeachBack', '5. Atlas']) assert.match(readme, new RegExp(`^### ${h}`, 'm'), h);
+  for (const h of ['The main decisions', 'Trade-offs', 'When something breaks', 'Known limits']) assert.match(read('ARCHITECTURE.md'), new RegExp(`^## ${h}$`, 'm'), h);
   assert.ok(readme.includes(`https://raw.githubusercontent.com/jagjotsingh244-source/orbit/v${version}/INSTALL.md`));
 });
 
-test('README shows the probe, teaching and TeachBack, and every image it shows exists (AC-8)', () => {
-  const images = [...readme.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)|<img src="([^"]+)"/g)].map((m) => m[1] ?? m[2]);
-  for (const shot of ['probe', 'teach', 'teachback', 'side-question']) assert.ok(images.some((i) => i.startsWith(`docs/screenshots/${shot}`)), shot);
-  for (const i of images) assert.ok(existsSync(new URL(`../${i}`, import.meta.url)), i);
+test('README shows the probe, teaching and TeachBack (AC-8)', () => {
+  for (const shot of ['probe', 'teach', 'teachback', 'side-question']) assert.ok(readme.includes(`](docs/screenshots/${shot}`), shot);
+});
+
+test('every link and picture in the documents points at something that exists', () => {
+  const slug = (h: string) => h.toLowerCase().replace(/[^\w\- ]/g, '').trim().replace(/ /g, '-'); // as GitHub names a heading
+  for (const f of ['README.md', 'ARCHITECTURE.md', 'docs/TOUR.md', 'docs/evals/reasoning-judge/README.md']) {
+    const at = new URL(`../${f}`, import.meta.url);
+    const md = read(f).replace(/```[\s\S]*?```/g, '');
+    for (const [, to] of md.matchAll(/\]\(([^)\s]+)\)/g)) {
+      if (/^https?:/.test(to)) continue;
+      const [path, anchor] = to.split('#');
+      const file = path ? new URL(path, at) : at;
+      assert.ok(existsSync(file), `${f}: ${to}`);
+      if (anchor) assert.ok([...readFileSync(file, 'utf8').matchAll(/^#+ (.+)$/gm)].some((m) => slug(m[1]) === anchor), `${f}: ${to}`);
+    }
+  }
 });

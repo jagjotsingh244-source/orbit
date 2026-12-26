@@ -1,8 +1,8 @@
 # Atlas v0.8: galaxies and planets
 
-> Renamed from Second Brain to Atlas (owner, 2026-12-18). Older entries below, file names such as `docs/mockups/second-brain-v3.html` and the eval folder keep the old name.
+> Renamed from Second Brain to Atlas (owner, 2026-12-18). Older entries below and the eval folder keep the old name.
 
-> Status: **built** (2026-12-12), with an interim look until the UI redesign. Talked through with the owner on 2026-12-12. Clickable mockup: `docs/mockups/second-brain-v3.html` (the learned concepts are made up; every Next concept is a real model reply). The AI step was tested before any UI was built: `docs/evals/second-brain-next/`. The functionality below stays when the look is redesigned. The v0.7 design follows after this section, for history.
+> Status: **built** (2026-12-12), with an interim look until the UI redesign. Talked through with the owner on 2026-12-12. It was reviewed as a clickable mockup first (made-up learned concepts, real model replies for Next). The AI step was tested before any UI was built: `docs/evals/second-brain-next/`. The functionality below stays when the look is redesigned. The v0.7 design follows after this section, for history.
 
 ## In plain words
 
@@ -73,7 +73,7 @@ Seven runs of the Next prompt on a realistic four-goal brain (Sonnet and Opus; d
 
 # Atlas (v0.7)
 
-> Status: built in v0.7 on the owner's go-ahead (2026-12-11, "build it and push it and release"), after a clickable mockup (`docs/mockups/second-brain-v2.html`) the owner reviewed. It replaces v0.6's directions, blob strength and Do I know…? (DECISION-a3211892). Extract and Match are unchanged from v0.6; the Needs and Test prompts are new and were reviewed with the build.
+> Status: built in v0.7 on the owner's go-ahead (2026-12-11, "build it and push it and release"), after a clickable mockup the owner reviewed. It replaces v0.6's directions, blob strength and Do I know…? Extract and Match are unchanged from v0.6; the Needs and Test prompts are new and were reviewed with the build.
 
 ## In plain words
 

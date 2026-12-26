@@ -27,7 +27,7 @@ const onPath = (p: string) => { process.env.PATH = dirname(p) + delimiter + proc
 if (cliPath) onPath(cliPath);
 choose(appChoice(root));
 
-// Settings (DECISION-4ec04257). On macOS and Linux the CLI's full path comes from the
+// Settings. On macOS and Linux the CLI's full path comes from the
 // learner's own shell, as INSTALL.md does, since an app opened from the Dock has a bare PATH.
 const cliName: Record<Cli, string> = { claude: 'Claude Code', codex: 'Codex', agy: 'Antigravity' };
 const where = (cli: Cli) => new Promise<string | undefined>((resolve) => {
@@ -132,7 +132,7 @@ ipcMain.handle('test', async (_e, goal: string, answers: { name: string; questio
   const results = await test({ root, cli: appCli(root), prompts }, String(goal), Array.isArray(answers) ? answers.map((a) => ({ name: String(a?.name), question: String(a?.question), answer: String(a?.answer ?? '') })) : []);
   return { results, k: knowledge(root) };
 });
-// Notes are made from graph.json when asked (DECISION-SB-P05): one idea's, or all of them.
+// Notes are made from graph.json when asked: one idea's, or all of them.
 ipcMain.handle('note', (_e, id: string) => markdown(root, String(id)));
 ipcMain.handle('save-note', async (e, id?: string, name?: string) => {
   const w = BrowserWindow.fromWebContents(e.sender)!;
@@ -178,6 +178,7 @@ async function checkForUpdate(): Promise<void> {
   try { offer = await latest(app.getVersion()); } catch { return; } // offline: try again later
   if (offer) for (const w of BrowserWindow.getAllWindows()) w.webContents.send('new-version', shown(offer));
 }
+ipcMain.handle('app-version', () => app.getVersion()); // shown at the foot of Settings
 ipcMain.handle('new-version', () => (offer ? shown(offer) : undefined));
 let updating = false;
 ipcMain.handle('install-update', async (e) => {

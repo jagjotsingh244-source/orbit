@@ -99,4 +99,4 @@ writeFileSync(`${out}/moon-icon.svg`, svg());
 writeFileSync(`${out}/moon-mark.svg`, svg({ bg: false }));
 writeFileSync(`${out}/moon-icon-small.svg`, svg({ small: true }));
 writeFileSync(`${out}/moon-app-small.svg`, svg({ grid: true, small: true }));
-writeFileSync(`${out}/moon-app.svg`, svg({ grid: true }).replace('<defs>', '<!-- Orbit app icon (DECISION-moon-logo): a moon in a drop of liquid glass, on a black tile.\n     macOS icon grid: an 824px rounded square on a 1024px canvas. Made by docs/brand/moon.mjs. -->\n<defs>'));
+writeFileSync(`${out}/moon-app.svg`, svg({ grid: true }).replace('<defs>', '<!-- Orbit app icon: a moon in a drop of liquid glass, on a black tile.\n     macOS icon grid: an 824px rounded square on a 1024px canvas. Made by docs/brand/moon.mjs. -->\n<defs>'));

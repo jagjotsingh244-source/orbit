@@ -1,4 +1,4 @@
-// Builds the app icons from build/icon.svg (DECISION-moon-logo): icon.png (1024px, the dock icon in
+// Builds the app icons from build/icon.svg: icon.png (1024px, the dock icon in
 // development), icon.icns (macOS) and icon.ico (Windows), from build/icon-small.svg at 64px and below. The icon uses SVG filters (glass, moon
 // dust) that only a browser draws well, so it renders with Chromium through Playwright and writes
 // .icns and .ico itself: `node scripts/icon.mjs` on any OS with Playwright's Chromium, then commit build/.

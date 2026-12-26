@@ -1,10 +1,10 @@
 # UI design — Orbit
 
-Agreed with the owner in the T1B design session on 2026-12-09. Style name: **Editorial**, which means calm, premium and like a well-made book. Restraint carries the design: lots of space, hairline borders, near-monochrome colour and one accent.
+Agreed with the owner in a design session on 2026-12-09. Style name: **Editorial**, which means calm, premium and like a well-made book. Restraint carries the design: lots of space, hairline borders, near-monochrome colour and one accent.
 
 ## Layout
 
-Sizes were enlarged by the owner on 2026-12-09 after seeing the first build (about 1.2× the T1B mockups). v0.2 (2026-12-10) put all generated text in boxes, kept answered probe questions in the conversation and gave teaching more editorial type (DECISION-0240f5b5), added visuals and formulas (DECISION-42c0fca4) and the app icon (DECISION-92cf5c46). v0.3 (2026-12-10, the owner's requests) added the goal menu, the plan as a path shown in the chat, and the knowledge graph. v0.4 (2026-12-10) rebuilt the knowledge graph around Extract, Match and Merge. v0.5 added Settings: the CLI, its model and thinking level (DECISION-4ec04257). v0.6 turns the knowledge graph into Atlas (`docs/ATLAS.md`, DECISION-SB-01 to SB-12, SB-P01 to SB-P11). v0.7 (2026-12-11) rebuilds Atlas by goal, on the app's own light page (DECISION-a3211892).
+Sizes were enlarged by the owner on 2026-12-09 after seeing the first build (about 1.2× the mockups). v0.2 (2026-12-10) put all generated text in boxes, kept answered probe questions in the conversation and gave teaching more editorial type, added visuals and formulas and the app icon. v0.3 (2026-12-10, the owner's requests) added the goal menu, the plan as a path shown in the chat, and the knowledge graph. v0.4 (2026-12-10) rebuilt the knowledge graph around Extract, Match and Merge. v0.5 added Settings: the CLI, its model and thinking level. v0.6 turns the knowledge graph into Atlas (`docs/ATLAS.md`). v0.7 (2026-12-11) rebuilds Atlas by goal, on the app's own light page.
 
 ```
 +-------------+-------------------------------------------+
@@ -74,7 +74,7 @@ Teaching type, like a good magazine page: the story opens with a drop cap (Instr
 ## Components
 
 - **Logo** (owner, 2026-12-14, renamed from Master Anything): `Orbit` in Instrument Serif at 27px, with "Your learning agent" under it in 12px `side-label`, after a small mark (below).
-- **App icon and mark** (DECISION-moon-logo, owner 2026-12-12, replacing DECISION-92cf5c46's plan-dot M): a cratered moon lit from the upper left, inside a drop of liquid glass with a warm accent caustic, on a black rounded tile. Sources: `build/icon.svg` and `build/icon-small.svg` (64px and below), made by `docs/brand/moon.mjs`; the sidebar uses the small tile (`src/renderer/src/logo.svg`).
+- **App icon and mark** (owner 2026-12-12, replacing the plan-dot M): a cratered moon lit from the upper left, inside a drop of liquid glass with a warm accent caustic, on a black rounded tile. Sources: `build/icon.svg` and `build/icon-small.svg` (64px and below), made by `docs/brand/moon.mjs`; the sidebar uses the small tile (`src/renderer/src/logo.svg`).
 - **Tutor box:** every tutor message and every probe question sits in a `box` fill with a `box-line` hairline and a 16px radius, 18px × 24px padding.
 - **Composer:** a white rounded box (16px radius, hairline border, 15.5px text) containing a placeholder ("Write your reasoning"), an **I don't know** button (bordered, help icon), and a 38px square ink Send button with an up arrow.
 - **Buttons:** primary is an ink fill with page-coloured text, 8px radius. Secondary is a hairline border on white. Only one primary per view.
@@ -134,7 +134,7 @@ A story block, then the question in Newsreader (weight 500). The learner answers
 
 **Waiting** (v0.10.1, owner 2026-12-17): wherever a reply is awaited, the italic line ("Writing your lesson…") has three small accent dots pulsing before it. Under it, in muted Inter at 12.5px, what the model is doing now when the CLI says (Claude Code: "Thinking it through", "Searching the web", "Reading a page from the web", "Writing") and, from 3 seconds, the seconds passed: "Searching the web · 14s". After 25 seconds a second line says "Still working. A full lesson or plan can take a minute or two, more with a high thinking level." The words appear as soon as the reply starts streaming.
 
-A visual (a diagram, chart, drawing, web image or formula; DECISION-42c0fca4) sits full-width inside the tutor box on white, with a 12px radius and a hairline border. A web image has a caption with its source link. One of the learner's own diagrams (v0.10) looks the same, captioned "Your diagram: <name> · <file>, page <n>".
+A visual (a diagram, chart, drawing, web image or formula) sits full-width inside the tutor box on white, with a 12px radius and a hairline border. A web image has a caption with its source link. One of the learner's own diagrams (v0.10) looks the same, captioned "Your diagram: <name> · <file>, page <n>".
 
 **Parts (v0.10).** A concept has one story, under its usual heading. When its technical lesson is in parts, each part's lesson gets a heading too: the kicker "Concept 8 of 15 · part 2 of 3", the concept name in Instrument Serif, and a row of chips, one per part. Chips are pills (12.5px Inter, 99px radius, glass fill): parts done have a green check, the part now is filled ink with page-coloured text, parts to come are muted. In the top bar the current step reads "Attention: how… · part 2 of 3", the name truncating and the part kept whole in muted text. A one-part concept shows neither.
 
@@ -179,12 +179,14 @@ Right-clicking or double-clicking a goal in the sidebar opens a menu at the poin
 - With nothing taught yet: "Nothing here *yet*" and one line on what will appear.
 
 ### 9. Settings (v0.5)
-**Settings** at the bottom of the sidebar opens a sheet like the plan panel, titled "Settings", with "Used for every question, lesson and TeachBack." under it. One setting covers every call (DECISION-4ec04257):
+**Settings** at the bottom of the sidebar opens a sheet like the plan panel, titled "Settings", with "Used for every question, lesson and TeachBack." under it. One setting covers every call:
 - **Provider:** Claude Code, Codex or Antigravity.
 - **Model:** a dropdown (v0.10.1, owner 2026-12-17): "CLI default", then the CLI's models (Claude Code's aliases, shown as "Opus (latest)" and so on, and the lists `codex` and `agy` give), then "Other…", which opens a Model name field for any other name. Changing the provider resets it to CLI default.
 - **Thinking** hint (v0.10.1): "Medium suits most learning. High and Max think longer on every question and lesson, so they are slower and use much more of your plan."
 - **Light jobs** (v0.10.1): a dropdown, "Sonnet (recommended)" first with Claude Code (or "Same as the model above" with the others), then "Same as the model above" and the CLI's other models. Under it: "Reading pictures and handwriting, outlining each concept and building your plan. A lighter model does these well for much less of your plan, thinking at most Medium." 
 - **Thinking:** CLI default, Low, Medium, High, Extra high or Max, with "More thinking gives deeper answers but is slower and uses more of your plan."
+
+**Version** (v0.11.1): under Save, centred in muted Inter at 12.5px, "Orbit 0.11.1", the version of the app that is running, so a learner can see whether an update has landed.
 
 **Save** checks the CLI runs (on macOS it finds the CLI's full path through the learner's shell, as the install does), then saves to `app.json`. If it can't, the sheet stays open with the reason.
 

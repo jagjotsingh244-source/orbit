@@ -1,4 +1,4 @@
-// A tutor reply: Markdown, plus at most one visual (DECISION-42c0fca4): a
+// A tutor reply: Markdown, plus at most one visual: a
 // ```mermaid diagram or chart, an ```svg drawing (cleaned before display), a web
 // image the app saved into the goal folder, a formula (KaTeX), or an ```explore
 // interactive in a sandboxed frame (NFR-8; served by src/main). A visual that

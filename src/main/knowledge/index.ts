@@ -6,7 +6,7 @@
 // click) runs, for each lesson taught since the last one, Extract (core ideas, chains, each
 // idea's subject and the learner's notes) and Match (which new ideas the brain already has:
 // how goals join), the fixed merge, then Next once. Test next sends the learner's answers to
-// Test; a concept passed joins the goal. The AI judges; this code only counts (DECISION-SB-P02).
+// Test; a concept passed joins the goal. The AI judges; this code only counts.
 // The probe, plan and teaching never read any of it (FR-26). prompts/graph.md has every call.
 // All in <root>/graph.json.
 import { existsSync } from 'node:fs';
@@ -163,7 +163,7 @@ function drop(s: Store, source: string): void {
 }
 
 // The first update after upgrading redoes every lesson already in the brain, so each idea
-// gets its blob and notes (DECISION-SB-P10). Ideas kept from deleted goals stay: their
+// gets its blob and notes. Ideas kept from deleted goals stay: their
 // lessons are gone, so Check gives them a blob and they have no notes.
 function redo(old: Store): Store {
   const s = structuredClone(old);
@@ -185,8 +185,8 @@ function pending(root: string, s: Store) {
 }
 const pendingNow = (root: string, s: Store) => pending(root, s.version === VERSION ? s : redo(s));
 
-// Concepts the opening questions showed the learner already knew: they count as known
-// (DECISION-SB-KNOWN), so Next never sends the learner to learn them.
+// Concepts the opening questions showed the learner already knew: they count as known,
+// so Next never sends the learner to learn them.
 const knownConcepts = (root: string) => listGoals(root).flatMap(({ slug }) => {
   const plan = readPlan({ root, slug });
   return [...(plan?.concepts ?? []).filter((k) => k.known).map((k) => k.name), ...(plan?.left ?? []).map((k) => k.name)];
@@ -478,7 +478,7 @@ export function knowledge(root: string): Knowledge {
     next: nextOf(root, s), coming: comingOf(root, s), removed: s.removed ?? [], ready: !!s.next };
 }
 
-// Notes as Markdown, made from graph.json when asked (DECISION-SB-P05): one note with front
+// Notes as Markdown, made from graph.json when asked: one note with front
 // matter for View .md and Download .md, or every note in one file for Download all.
 export function markdown(root: string, id?: string): string {
   const s = taughtBack(root, read(root));

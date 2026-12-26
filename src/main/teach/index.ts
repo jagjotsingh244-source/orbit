@@ -1,13 +1,12 @@
 // Teach phase (FR-9 – FR-12, FR-14, AC-4, AC-5), in two stages agreed with the
-// owner (DECISION-4ec04257, -65cc00df). prompts/story.md checks the concept's
-// logic with an everyday story until the reasoning is right; then
+// owner. prompts/story.md checks the concept's logic with an everyday story until
+// the reasoning is right; then
 // prompts/teach.md opens the technical lesson straight away and checks it with
 // technical questions. Each reply is marked right, wrong, skip or none. The app
-// owns the flow (DECISION-2a1e435c), read from the concept's chat: the first
-// `right` ends the story stage, the next one ends the concept, and the next
+// owns the flow, read from the concept's chat: the first `right` ends the story stage, the next one ends the concept, and the next
 // concept's story opens straight away.
 // Each call gets only this concept's chat, plan progress and the passages from
-// the learner's files that best match the concept (DECISION-5d1312c7, -b30df902).
+// the learner's files that best match the concept.
 // Parts (0.10, prompts/outline.md): when a concept starts, one outline call (alongside the story) lists what
 // it must cover and splits its technical teaching into 1 to 4 parts, only where it has
 // separate technical pieces. The concept has one story; then each part gets its own
@@ -124,7 +123,7 @@ export function parseReply(reply: string): { text: string; answer: Verdict; note
   return { text: reply.trim(), answer: 'none' };
 }
 
-// ---- web images: saved once into <goal>/images (DECISION-b4cf24df) ----
+// ---- web images: saved once into <goal>/images ----
 const cap = 5 * 1024 * 1024;
 
 // Only public internet hosts: never loopback, private, link-local or local names,

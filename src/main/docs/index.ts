@@ -1,4 +1,4 @@
-// Learner files (FR-4, FR-14, AC-9, DECISION-b30df902). The app reads them
+// Learner files (FR-4, FR-14, AC-9). The app reads them
 // itself, the same way for every CLI; no CLI opens a file. Each file's text
 // is extracted once, in the background from the moment the goal is created,
 // split into passages of about 1,000 characters headed with the file and its

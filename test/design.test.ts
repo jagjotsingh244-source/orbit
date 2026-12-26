@@ -1,4 +1,4 @@
-// T1B: the agreed UI design is written down and covers every screen.
+// The agreed UI design is written down and covers every screen.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -23,7 +23,7 @@ test('the colour tokens in DESIGN.md are the ones the window uses', () => {
     const used = css.match(new RegExp(`--${name}:\\s*(#[0-9A-F]{6})`, 'i'))?.[1];
     if (used) assert.equal(used.toUpperCase(), value.toUpperCase(), name);
   }
-  assert.match(css, /--box:/, 'generated text sits in boxes (DECISION-0240f5b5)');
+  assert.match(css, /--box:/, 'generated text sits in boxes');
 });
 
 test('probe design keeps the AC-2 controls', () => {
@@ -37,4 +37,12 @@ test('top-bar buttons sit above the window drag strip, so every part of them tak
   const button = css.match(/\.top button \{([^}]*)\}/)?.[1] ?? '';
   assert.match(button, /-webkit-app-region: no-drag/);
   assert.ok(Number(button.match(/z-index: (\d+)/)?.[1]) > strip && /position: relative/.test(button));
+});
+
+test('Settings shows the running version (FR-13d)', () => {
+  const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+  assert.match(read('src/main/index.ts'), /ipcMain\.handle\('app-version', \(\) => app\.getVersion\(\)\)/);
+  assert.match(read('src/preload/index.ts'), /appVersion: \(\) => ipcRenderer\.invoke\('app-version'\)/);
+  assert.match(read('src/renderer/src/main.tsx'), /<p className="app-version">Orbit \{appVersion\}<\/p>/);
+  assert.match(doc, /\*\*Version\*\*/);
 });

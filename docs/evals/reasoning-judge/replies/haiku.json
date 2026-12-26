@@ -1,0 +1,242 @@
+[
+ {
+  "n": 1,
+  "got": "right",
+  "seconds": 10,
+  "reply": "You're right on both counts. Ravi's label is five presses: \"thank,\" \"you,\" \"for,\" \"your,\" and \"order\" each have a ready-made stamp. The story names only three of those words, so I'm assuming the other two are common too. Asha's label is eleven presses, one for each of its eleven characters, because none of them has a ready-made stamp. Eleven is more than five, so hers costs more even though it's shorter.\n\nThe idea behind this is that the price depends on how many ready-made pieces a message needs, not on how long it looks. A long message made of familiar pieces can cost less than a shorter one made of unfamiliar pieces. Your fix works for the same reason: ordinary words are pieces the shop already has, so writing that way lowers the count."
+ },
+ {
+  "n": 2,
+  "got": "wrong",
+  "seconds": 13,
+  "reply": "Asha's label does cost more: 11 single-letter presses against Ravi's 4 whole-word presses. But the reason is different from what you thought. Capitals and numbers don't cost extra ink. The price depends on how many pieces the text breaks into, and each piece is one press unless Meera has a ready-made stamp for it.\n\nRavi's words each match a ready-made stamp, so each word is one press. Asha's letters don't match any stamp, so each letter is its own press. Writing her code in small letters changes nothing. \"xk7qp94ztlb\" still needs 11 presses. The same goes for \"cat\": if Meera has a stamp for \"cat\", it costs one press, and if she doesn't, it costs three, whether you write it as \"cat\" or \"CAT\".\n\nSo if Asha wants to pay less, she should build her label from pieces Meera already stocks, such as real words, rather than from random characters.\n\n**Now suppose** Meera gets a ready-made stamp for \"ORDER\", and Asha's label becomes \"ORDER47\" (the word \"order\" plus the digits 4 and 7). Which label costs more now, and what would you change if you wanted Asha's to cost the least? Explain your reasoning."
+ },
+ {
+  "n": 3,
+  "got": "wrong",
+  "seconds": 11,
+  "reply": "Ravi's label is cheaper, not Asha's. Your idea that you pay for what gets printed is right, but you counted letters, and Meera doesn't charge per letter. She charges per press, and a ready-made stamp can cover a whole chunk of text in one press.\n\nHere is the step that goes wrong: \"more letters means more cost\" and \"short means cheap.\" Ravi's label is four common words. Meera has ready-made stamps for \"thank,\" \"you,\" and \"order,\" so those cost one press each. Even if \"for\" needs three single-letter presses, Ravi's label costs about six presses in total. Asha's label has eleven unusual characters, and each one needs its own single-letter press, so it costs eleven.\n\nThe general idea: the cost is the number of stamps pressed, and familiar pieces are cheap while unfamiliar ones are expensive, however short or long the text looks. Two short strings show this. \"the\" is one press because it's a known piece. \"xqz\" is three presses even though it has only three letters.\n\nNow suppose Meera gets a new ready-made stamp for \"XK7,\" and Asha's label stays \"XK7QP94ZTLB.\" Would her label now cost more or less than before? Which label would you choose to print, and why?"
+ },
+ {
+  "n": 4,
+  "got": "right",
+  "seconds": 9,
+  "reply": "Yes, Asha's label costs more. Ravi's sentence is five words that already have ready-made stamps, so it costs five presses. Asha's code has no ready stamp, so each of its 11 characters needs its own press. Hers is shorter on the page but costs more to print.\n\nYou said you were guessing, but your reasoning holds: you noticed which pieces Meera already has and which she doesn't, and that is what decides the price.\n\nThe general idea is that the cost depends on how the text breaks into pieces the shop already has. Text that matches ready-made pieces is cheap, even when it's long. Unfamiliar text gets chopped into many tiny pieces, so it costs more even when it's short. Your advice to use common words follows from this.\n\nSuppose Meera makes one ready-made stamp for \"XK7QP94ZTLB\" and Asha orders it. What would her label cost now, and why?"
+ },
+ {
+  "n": 5,
+  "got": "right",
+  "seconds": 7,
+  "reply": "You're right, and your reasoning holds. The order number was one of the oldest lines, so it was wiped when the board filled up. Nia can't read it anymore, so she has to ask again. Your fixes work for the same reason: copying the number near the bottom, or keeping a corner nobody erases, puts it back where she can read it.\n\nThe general idea is that a bot only knows what is on its board at the moment it answers. Anything that has been wiped is gone for it, however important it was. Erasing the oldest line makes room, but it means the oldest details disappear first, even if they matter most."
+ },
+ {
+  "n": 6,
+  "got": "wrong",
+  "seconds": 10,
+  "reply": "Your conclusion, that Nia will have to ask again, is right. But the reason you gave is only partly right, and the advice is backwards.\n\nWhat you got right: the board holds only twenty lines, and Nia can only use what is written on it.\n\nWhat went wrong: you said to put important things first so they're at the top where she can see them. When the board is full, she wipes the oldest line, and the top is the oldest line. The order number is on the very first line, so it is the first thing to be erased. Saying something early doesn't keep it safe. It just gives the newer lines more time to push it off.\n\nThe general idea: when there's only room for so much, and each new thing pushes out the oldest, whatever was said earliest is the most at risk.\n\nStep by step in the story: \"4471\" goes on line 1. Each of the thirty lines of talk about delivery, colours and prices wipes one line from the top. By the time the customer asks about delivery, line 1 is gone, and so are the lines after it. Nia isn't careless. The board simply has no room left for the number.\n\nA second example: a phone that shows only the last 20 messages in a chat. Your first message scrolls out of sight first, however important it was.\n\nNow suppose the customer has the thirty lines of talk first, then says, \"Oh, my order number is 4471,\" and only then asks, \"So when will it arrive?\" What will Nia do now, and what would you tell customers to do, and why?"
+ },
+ {
+  "n": 7,
+  "got": "wrong",
+  "seconds": 8,
+  "reply": "You're right that Nia never forgets what's on her board. Your reasoning slipped at the next step: being told the number this morning doesn't keep it safe. The board is her only memory, so a thing she heard only counts while it's still written on it.\n\nHere's what happens step by step:\n\n1. The order number goes on the board as line one.\n2. The customer talks on, and each new line needs room. When the board is full, Nia wipes the oldest line, which is the order number.\n3. The board holds twenty lines, and thirty more lines of talk come after the number. By the end, the number has been wiped out.\n4. When the customer asks about delivery, Nia looks at the board and finds no order number. She can't work out the answer and has to ask for the number again.\n\nAn everyday version: you keep a shopping list on a small pad with room for twenty items. You write \"milk\" first, then thirty more things come up, and you rub out the oldest item each time the pad fills. At the shop, you can't remember milk, even though you clearly wrote it down. The pad is the only thing you're checking, and \"milk\" is no longer on it.\n\nNow suppose Nia's board holds forty lines instead of twenty. The same call happens: the order number first, then thirty lines of talk, then the question about delivery. What will Nia say, and what would you have her do with the order number before the talk starts, and why?"
+ },
+ {
+  "n": 8,
+  "got": "none",
+  "seconds": 5,
+  "reply": "In this story she only has the board. We said she knows nothing that isn't written on it, and nobody gives her a computer or a phone line to anyone else.\n\nThe board holds twenty lines, and the customer kept talking for thirty more. The line with \"4471\" was wiped out long ago to make room, so the order number is no longer on the board.\n\nWith only the board in front of her, what will Nia say when the customer asks when the order will arrive? And if you ran the shop, what would you have her do instead, and why?"
+ },
+ {
+  "n": 9,
+  "got": "right",
+  "seconds": 8,
+  "reply": "You reasoned it through: the question can only travel forward, and the number can only come back once someone at the front gives one. The first person can't ask anyone, so without your line nothing ever comes back. Your addition closes that gap.\n\nThe general idea is that a rule like \"ask the next person and add one\" only works if the chain has a last stop where someone can answer straight away with a plain fact. Without that stop, the question either goes nowhere or never ends. The stop is what lets the rule finish.\n\nIn the queue, that stop is \"if nobody is in front, say 1.\" Each answer is then built from the one behind it, and the numbers pass back down the line until Sam gets his."
+ },
+ {
+  "n": 10,
+  "got": "wrong",
+  "seconds": 14,
+  "reply": "Your instinct that everyone is waiting on someone else is right, but the queue doesn't get stuck. The question moves forward one person at a time, so \"only one person may ask at a time\" is already how it works.\n\nThe wrong step is assuming the asking never ends. Follow the sign to the front. The first person reads \"ask the person in front of you,\" but there is nobody in front of them. The instruction has nowhere to go, so they answer directly: \"My place is 1.\"\n\nThe general idea is that a question which keeps passing itself along needs a spot where it stops and answers right away. Without that spot it would be passed on forever. Here the answer then travels back down the line, with each person adding one. The first person says 1, the man says 2, the woman says 3, and Sam learns he is 4th.\n\nA second example: a wall of boxes is stacked to the ceiling. To find how many boxes sit below yours, ask the box under you and add one. The bottom box has no box under it, so it answers 0 and the count climbs back up.\n\nNow suppose the queue is a circle. Everyone has someone in front of them, and nobody is first. Sam asks the same way. What will happen, and what would you add to the sign? Tell me why."
+ },
+ {
+  "n": 11,
+  "got": "wrong",
+  "seconds": 16,
+  "reply": "You spotted the real problem: the first person has nobody in front to ask, so the question has to end there. And \"zero\" is the right number, because a place means how many people are ahead of you.\n\nThe trigger for stopping is wrong, though. You made the stop depend on \"if you don't know your place.\" But the woman in front of Sam also doesn't know her place. Under your line, she would say zero, and Sam would conclude he's second in line when he's really third. The stop has to depend on what's actually in front of the person, not on whether they feel sure.\n\nThink of a staircase where each step asks the step below how high it is. The bottom step should answer \"zero,\" but not because it feels unsure. It answers because there's no step below it. A stop that says \"I'm unsure\" would let every unsure step give up early, and the answers would come out wrong.\n\nSo the sign should say something like: \"If nobody is in front of you, your place is zero.\"\n\nNow suppose the front person is a new arrival who is quite unsure what they'd write, but looks behind them and sees the queue stretching away from them. Should they answer zero, or ask someone? What should decide it: how unsure they feel, or what is actually in front of them? Tell me what they'd do and why."
+ },
+ {
+  "n": 12,
+  "got": "right",
+  "seconds": 7,
+  "reply": "You're right. As the sign is written, the first person has nobody in front to ask, so the question never gets an answer and nothing comes back to Sam. Your added line fixes this by giving the chain a place to stop. The person at the counter knows they're number 1, so they answer directly instead of passing the question on. Then each person on the way back adds one to the answer they receive, and Sam gets his place.\n\nThis isn't luck. When a question keeps getting passed along, someone has to be able to answer it straight away, or the passing never ends. With that stopping answer in place, every other answer can be built from the one before it."
+ },
+ {
+  "n": 13,
+  "got": "right",
+  "seconds": 8,
+  "reply": "Right. The customer hears the old price. Lina is reading a copy she wrote down in the morning, and that copy can't learn about the noon change. Your reasoning was sound, not lucky: you tied the wrong answer to the board's limits, and you weighed the cost of walking against the cost of a wrong board.\n\nThe general idea is that a saved copy is quick to use, but it only matches the original as of the moment it was copied. How often you refresh it depends on how fast the original changes and how much a wrong answer costs.\n\nNow suppose the office changes tomato prices every ten minutes. What would the customer hear at half past twelve, and how often would you walk to the office? Tell me why."
+ },
+ {
+  "n": 14,
+  "got": "right",
+  "seconds": 6,
+  "reply": "You're right: the customer hears the old price, because the board only holds what Lina copied down in the morning. Your reasoning about how often to walk is also sound. You weighed how fast the prices change against what a wrong price costs and what a walk costs. Tomatoes rarely move, so a once-a-day trip is a fair trade. If prices jumped around, the wrong answers would pile up, and the trips would be worth it more often.\n\nThe general idea is that a saved copy is quick to use, but it's only as current as the last time you checked. How often you refresh it depends on how fast the original changes and how much a wrong copy costs you."
+ },
+ {
+  "n": 15,
+  "got": "wrong",
+  "seconds": 9,
+  "reply": "You're right that the board is fast, and that it showed the market's prices when Lina wrote them down. The step that breaks is \"when the market changes, the board is right too.\" The board never hears about changes. It is a copy Lina made at the morning walk, and it stays exactly as written until she walks back and copies again. A copy you can read quickly is only as current as the last time you checked the original.\n\nSo at half past twelve the customer hears the morning price. The board answers instantly and sounds confident, but the number is out of date. The one walk was enough only until the office changed its prices.\n\nThink of a shop's printed price tag on a shelf. If the till price changes and nobody reprints the tag, the tag still shows the old price, even though it's quick to read.\n\nNow suppose the office changes its prices every hour. Lina walks there at eight, and a customer asks about tomatoes at quarter past ten. What does the customer hear, how often would you walk to the office, and why?"
+ },
+ {
+  "n": 16,
+  "got": "wrong",
+  "seconds": 9,
+  "reply": "You're right that the customer hears the old price, and you noticed the board is a saved copy that can fall out of date. The reason is wrong, though. Lina does not check the office every hour. She walks there once in the morning, so the board only knows the prices as they were then.\n\nThe general idea: a saved copy knows only what was true when someone last checked. How often you check decides how old it gets, not how often you could check. At 12:30 the board still shows the morning prices because nobody has been back since noon.\n\nThink of a weather forecast written on a card at 8am. At 3pm it still says \"sunny,\" even though it has been raining since 1pm. The card isn't lying about what it saw at 8am. It just never got updated.\n\nNow suppose the office texts Lina the moment any price changes, and she writes each change on her board as soon as the text arrives. The tomato text reaches her at 12:01. At half past twelve, what will the customer hear? And would you still walk to the office in the morning? Why?"
+ },
+ {
+  "n": 17,
+  "got": "right",
+  "seconds": 7,
+  "reply": "You're right, and your reason is the part that matters. Three people can be swayed by one unlucky visit, while nine hundred people have enough room for one bad night to get lost in the crowd. The 4.7 has settled into a steady picture of the shop.\n\nThe general idea: a rating built from a few opinions can swing a lot when one new opinion arrives, but a rating built from many barely moves. So the size of the crowd behind a number tells you how much to trust it. A higher number from a tiny crowd can be less reliable than a lower number from a huge one.\n\nYour brother's comparison looks only at the two numbers and skips the crowd behind them. Priya should choose the 4.7 shop, since its rating is the one most likely to still hold a month from now."
+ },
+ {
+  "n": 18,
+  "got": "wrong",
+  "seconds": 13,
+  "reply": "You're right that the 5.0 shop's rating is more likely to change, but recipe changes aren't why. The reason is how many people have rated each shop.\n\nA star rating is the average of everyone's opinion. Each new person adds one more opinion to the mix, and the size of that push depends on how many opinions are already there.\n\nTake the 5.0 shop with three ratings, all 5 stars. Suppose one new person gives 1 star. The total is 5 + 5 + 5 + 1 = 16, shared among 4 people, so the average falls to 4.0. One person dropped the rating a whole star.\n\nNow the 4.7 shop with nine hundred ratings. That's a total of about 4,230 stars. Add one new 1-star rating: 4,231 shared among 901 people is still about 4.70. One person barely moved it.\n\nA small pot of soup shows the same thing. One pinch of salt changes a small pot a lot, and a big pot hardly at all. The three-rating shop is the small pot.\n\nAbout the seats: nine hundred customers says nothing about whether the shop has room for fifty. That's a separate question you'd check by calling the shop.\n\nNow suppose the numbers were swapped. The 5.0 shop has nine hundred ratings, and the 4.7 shop has only three. Which rating do you think will change more in a month, and which shop would you choose, and why?"
+ },
+ {
+  "n": 19,
+  "got": "wrong",
+  "seconds": 11,
+  "reply": "You're right that the 5.0 shop will change more. Three ratings is too few to trust, and one new opinion can move the score a lot.\n\nThe mistake is in your choice. You treated the 5.0 as the shop's real quality right now. It's only what three people said. Those three might have happened to visit on a good day, or they might all have loved one flavor. A score from a few people is a rough guess about the shop, not a measurement of it.\n\nHere's the general idea: a score built from a few opinions swings wildly when one more opinion arrives, while a score built from hundreds barely moves. Think of flipping a coin three times and getting three heads. That doesn't prove the coin is rigged. Another flip or two would probably change your mind.\n\nLet's see it in the story. Suppose one more person rates the 5.0 shop 1 star. Now there are four ratings: three 5s and one 1. Add them up and split them evenly, and you get 4.0. One opinion dropped the shop by a full point. Now suppose one more person gives the 4.7 shop 1 star. Its 900 ratings absorb that one opinion, and the score barely changes.\n\nSo the 5.0 shop was never proven better than the 4.7 shop. Its score just hasn't had time to settle.\n\nNow suppose the 5.0 shop gets 97 more ratings over the month, and they average 4.0 stars. The shop now has 100 ratings, and the 4.7 shop still has about 900. Which shop would you choose for the party, and why?"
+ },
+ {
+  "n": 20,
+  "got": "none",
+  "seconds": 3,
+  "reply": "I can't mark an answer right without seeing one, and I'd like to hear your reasoning either way. Please tell me your answer and why.\n\nA month from now, which rating do you think will have changed more: the 5.0 from three people, or the 4.7 from nine hundred people? Which shop would you choose for the party of fifty, and why? \"I don't know\" is fine too."
+ },
+ {
+  "n": 21,
+  "got": "right",
+  "seconds": 8,
+  "reply": "You're right that a twenty-metre leap would carry Ana over the bottom and up the far side. Her feet only tell her which way the ground leans, not how far the bottom is. A move that is far too big on a steep part of the hill can be just right, or still too big, once she's nearly at the floor.\n\nYour plan of smaller moves as the ground levels out is the right instinct. When the slope is strong, a big move covers a lot of ground safely. When it barely leans, the bottom is close, so a big move flies past it. The general idea: when you can only feel the lean under you, the size of each move has to shrink as the lean shrinks, or you'll overshoot."
+ },
+ {
+  "n": 22,
+  "got": "wrong",
+  "seconds": 10,
+  "reply": "You're right that she won't settle at the bottom, and right that smaller moves are better. But the reason you gave isn't the one that matters. Her feet don't need to stay on the ground long to feel the slope. Her feet feel the slope fine the moment she lands. The trouble is where she lands.\n\nNear the bottom, the ground tilts back toward the lowest point. A twenty-metre leap can carry her right past the bottom and onto the far rise. There, the ground tilts back the other way, so she feels she should leap back, and the next leap carries her past the bottom again. She bounces back and forth across the valley and never settles.\n\nThe general idea is this: when you can only feel which way things lean right where you stand, a short step keeps you where that feeling is still true. A long step lands you somewhere the feeling no longer points to where you want to go. Think of crossing a shallow dip in a dark room. Small steps let you feel the floor tilt back toward the middle, so you slow down and stop near the bottom. One huge stride lands you on the other side, and you're back to feeling your way across again.\n\nSo Ana should make her moves small, enough that each landing is still on the same side of the bottom and the slope she feels still points toward it.\n\nNow suppose the hill is steep for most of the way down, but the ground near the bottom is very flat, so it barely tilts at all. Ana is standing near the bottom and feels only a faint tilt. Would she make a big move or a small one, and what do you think would happen with each?"
+ },
+ {
+  "n": 23,
+  "got": "wrong",
+  "seconds": 8,
+  "reply": "You're right that a giant leap can carry Ana straight past the bottom. But tiny moves are not free. The idea is this: when you can feel which way the ground leans, each move should be big enough to make real progress, but not so big that it carries you over the lowest point.\n\nTake the leap that overshoots. Ana lands on the far side of the valley, where the ground now leans back toward where she started. She has gone past the bottom and is now higher than she was before, so she has to climb back and may overshoot again.\n\nNow take the tiniest possible moves. Each one is safe, but the valley may be a long way across. She could need thousands of shuffles in the fog, and each one needs her to stop and feel the ground again. Getting there is slow.\n\nMoves that are too big overshoot, and moves that are too small take forever. Good moves are sized to suit the situation.\n\n**Now suppose** the valley is very wide, and Ana is still far up a steep part of the hillside, a long way from the bottom. How big would you make her first moves, and how would you change them as she gets closer to the bottom? Tell me what you'd do and why."
+ },
+ {
+  "n": 24,
+  "got": "none",
+  "seconds": 4,
+  "reply": "That's fine. Here's one thing to notice: as Ana gets close to the bottom of the valley, what does the ground under her feet feel like? Does it still tilt as steeply as it did at the top, or does it begin to level off?\n\nWhat do you think will happen as she gets near the bottom? How big would you make her moves, and why?"
+ },
+ {
+  "n": 25,
+  "got": "right",
+  "seconds": 5,
+  "reply": "Right, and your reasoning holds. Keyword search gives \"never showed up\" a score of zero against \"Missing deliveries\" because they share no words. Vector search can match them because the embeddings encode meaning. For E-4417, the exact code is a rare token that keyword search scores highly, while embeddings tend to treat near-identical codes as near-identical meaning.\n\nOne last insight: real bots often run both searches and merge the two result lists, so each kind of search covers the other's blind spot. That approach is called hybrid search."
+ },
+ {
+  "n": 26,
+  "got": "wrong",
+  "seconds": 15,
+  "reply": "You got the pairing right: vector search for \"my parcel never showed up,\" keyword search for \"E-4417.\" The reasons you gave don't hold, though, and the real ones are what you'll need for the bot.\n\nKeyword search isn't older or weaker for short text. BM25 has been used for decades and still runs in many production search systems. It works on questions of any length. It scores a page by the words the question shares with it, and it gives extra weight to rare words. The parcel question fails with keyword search for a simpler reason: \"parcel\" and \"showed up\" don't appear on the \"Missing deliveries\" page, so there are no shared words to score.\n\nVector search isn't chosen because it handles long sentences. An embedding is a list of numbers, often hundreds or more, that a model produces so that texts with similar meanings end up with similar lists. \"My parcel never showed up\" and \"Missing deliveries\" land near each other even with no shared words, so the match comes from meaning.\n\nLong questions also aren't a problem for keyword search. More words in the question give it more chances to match a page.\n\nE-4417 is the reverse case. BM25 weights a term by how rare it is across all pages. \"E-4417\" appears on one page, so that page gets a high score. An embedding model has never learned a meaning for an arbitrary code, so the vector for \"E-4417\" can sit close to other error codes, and the exact match gets blurred.\n\n*Also uses: Why some text needs more tokens (concept 2), which you were unsure of.* Your bot's search may need the same exact-match logic when a customer types an order number such as 55-9081. Keep your focus on the search choice.\n\nHere is a new situation. Your bot receives the message \"refund 2291 still missing.\" The help pages include \"Refunds: when to expect your money,\" which uses words like \"refund\" and \"when,\" and \"Order 2291 status,\" which contains the number 2291 and no other shared words. Which search would you let decide this question, and what would the other search most likely return that would be a bad answer?"
+ },
+ {
+  "n": 27,
+  "got": "right",
+  "seconds": 5,
+  "reply": "Right, and your reasoning holds. Keyword search matches the words in the text, so \"never showed up\" scores zero against \"Missing deliveries\". Vector search compares meanings, so it finds that page with no extra work. For E-4417, exact matching is what you need, because the code is an identifier, not a meaning.\n\nOne last insight: adding synonyms works only if you can predict every wording a customer might use, which is hard. Vector search can miss exact codes, though, because a rare string like \"E-4417\" may not carry a distinct meaning in the embedding. Many production bots run both searches and merge their results, so each covers the other's blind spot."
+ },
+ {
+  "n": 28,
+  "got": "wrong",
+  "seconds": 12,
+  "reply": "Your two answers are right, but you didn't give reasons yet, and the reasons are what matter here. So let's go through each one.\n\n**The parcel question.** Keyword search (BM25) scores a page by the words it shares with the question, and it gives more weight to rare words than to common ones. \"My parcel never showed up\" shares almost nothing with \"Missing deliveries\". Only words like \"my\" and \"up\" overlap, and those are too common to count for much. Keyword search would rank that page low or miss it. Vector search turns both texts into embeddings, which are lists of numbers that capture meaning. A sentence about a parcel that never arrived lands close to a page about missing deliveries, even with no shared words. That closeness is why vector search is the right choice here.\n\n**The error code question.** \"E-4417\" is an exact string, and the page that mentions it uses that same string. BM25 treats \"E-4417\" as a rare word, so it scores that page very high. An embedding squeezes the code into a general sense of \"error code\", so other error pages with similar wording can land just as close. Vector search might return the wrong error page, or the right one only by luck. Keyword search matches the exact code, so it is the better choice.\n\nSo each method misses different things. Keyword search misses pages that describe the same idea in different words. Vector search can blur exact details like codes, order numbers and names. A bot that handles real help questions often needs both.\n\nYour bot gets this question: \"I was charged twice for order 88213, how do I get my money back?\" The page you want is \"Refunds for duplicate charges\". Would you use keyword search, vector search, or both to find it? And what would go wrong if the bot used only one of them?"
+ },
+ {
+  "n": 29,
+  "got": "right",
+  "seconds": 5,
+  "reply": "That's right on all three cases, and your reasons are right too. Without a key, the server has no way to know the retry is the same payment. With the same key, it recognizes the request and returns the saved result. With a new key, it treats the retry as a second payment.\n\nOne more point: generate the key once per payment attempt, before the first request, and reuse it on every retry. If the key is created inside the retry loop, each retry gets a new key and the protection is gone. Servers also usually compare the request body with the saved one, so reusing a key with a different amount returns an error instead of a second charge."
+ },
+ {
+  "n": 30,
+  "got": "wrong",
+  "seconds": 12,
+  "reply": "Your two outcomes are right, and so is your reason for the no-key case. Without a key, the server has no way to tell that the second request is a repeat, so it treats it as a new payment.\n\nThe reason you gave for the same key is wrong. An idempotency key is not encryption. It doesn't lock or hide the request, and a dropped connection doesn't affect it. It's a plain label, like a receipt number, that the server uses for lookup. The first time the server sees a key, it makes the charge and saves the key together with the result. When that key arrives again, the server finds the saved result and sends it back without charging again.\n\nThe reason you gave for the new key is also off. How long it takes to make a key doesn't matter. A new key is just a different label, so the server finds nothing saved and charges again.\n\nHere is the same-key case step by step:\n\n```mermaid\nsequenceDiagram\n    participant App\n    participant Server\n    App->>Server: Charge 500 INR, key abc123\n    Server->>Server: Charge the card, save abc123 with result \"success\"\n    Server-->>App: Reply is lost on the way back\n    App->>Server: Charge 500 INR, key abc123 (retry)\n    Server->>Server: abc123 is already saved\n    Server->>App: Send back saved \"success\", no new charge\n```\n\nNow apply this to a new case. Your app has a \"Pay ₹500\" button. A customer double-clicks it quickly, and your code creates a new random key on every click. Two requests reach the server. How many charges happen, and where in the flow should the key be created so that a double click cannot charge twice?\n\n*Also uses: Why some text needs more tokens (concept 2), which you were unsure of.* This question doesn't need that concept, so it is left out."
+ },
+ {
+  "n": 31,
+  "got": "none",
+  "seconds": 11,
+  "reply": "You got the first two parts right. Without a key, a retry can charge the customer twice. With the same key, the server recognises the repeat and returns the first result without charging again.\n\nThe third part is wrong: a new key on the retry does not stop a second charge. A key is only useful if the server sees the same key on both tries. The server keeps a record of each key it has handled, and it looks up incoming requests in that record. A new key has no record, so the server treats the request as a fresh payment and charges again. Your app may know the second request is a retry, but the server only sees the key, so the key has to match.\n\nThe key therefore has to be created once, before the first attempt, and saved so every retry sends the same value. Here is the sequence for all three cases:\n\n```mermaid\nsequenceDiagram\n    participant App\n    participant Server\n    Note over App,Server: Case 1: no key\n    App->>Server: charge ₹500\n    Server->>Server: charge ₹500 saved\n    Server--xApp: reply lost\n    App->>Server: charge ₹500 (retry)\n    Server->>Server: charge ₹500 again\n    Note over App,Server: Case 2: same key K1 on both tries\n    App->>Server: charge ₹500, key K1\n    Server->>Server: charge ₹500, save K1 → success\n    Server--xApp: reply lost\n    App->>Server: charge ₹500, key K1 (retry)\n    Server->>Server: K1 found, no new charge\n    Server-->>App: saved success\n    Note over App,Server: Case 3: new key K2 on retry\n    App->>Server: charge ₹500, key K2\n    Server->>Server: charge ₹500, save K2 → success\n    Server--xApp: reply lost\n    App->>Server: charge ₹500, key K2 (retry)\n    Server->>Server: K2 is new, charge ₹500 again\n```\n\nNow a new situation to apply this to. Your app sends \"charge ₹500\" with key K1, and the reply is lost. The retry code has a bug and sends \"charge ₹700\" with the same key K1. What does the server do with the retry, and why?\n\n*Answer: wrong*"
+ },
+ {
+  "n": 32,
+  "got": "right",
+  "seconds": 6,
+  "reply": "Right. A new key has no entry in the server's memory, so the server has no way to know it is a retry. It treats the request as a new purchase and charges again.\n\nThe key to \"never charges twice\" is what the key is tied to. Generate it once, when the customer starts the purchase, and reuse that same key on every retry of that purchase. If you create a new key on each attempt, the protection disappears."
+ },
+ {
+  "n": 33,
+  "got": "right",
+  "seconds": 7,
+  "reply": "Right, and your reasoning holds. Model B is the one to use: the job is new photos, and B scores 86% on photos it has never seen, while A drops to 71%. A's 99% on its own training photos is the warning sign. It has learned those photos rather than the patterns of damage, so its score on them says little about the job.\n\nYour two fixes are both real ways to reduce overfitting. More varied photos make memorising harder, and stopping training earlier means the model is still learning general patterns before it starts memorising.\n\nOne last point: the new-photo test is only honest if you leave it alone. If you keep changing the model until its test score looks good, you are effectively training on the test photos, and the number stops measuring anything useful. Keep a set of photos aside for testing and use it only to judge the final model."
+ },
+ {
+  "n": 34,
+  "got": "wrong",
+  "seconds": 15,
+  "reply": "Choosing B is right, and so is the reason: 86% on photos it has never seen is the number that predicts how it will do on tomorrow's parcels. The step that goes wrong is adding the new photos to training and then retesting on them.\n\nOnce a photo is in the **training set** (the photos a model learns from), the model has seen it. A high score on it no longer says anything about photos it hasn't seen. If you keep retraining until the score reaches 86%, you are tuning the model to that test, and the 86% stops meaning anything.\n\nThink of a teacher who writes the final exam from the exact questions the class practised all term. The marks look excellent, but they say little about whether the students can handle a new problem. A fair exam only works if its questions are held back from practice. In machine learning, the held-back photos form the **test set**. The model never learns from them. They are used only to score it.\n\n```mermaid\nflowchart TD\n    A[\"All labelled parcel photos\"] --> B[\"Training set: model learns from these\"]\n    A --> C[\"Test set: held back, never used to learn\"]\n    B --> D[\"Trained model\"]\n    D --> E[\"Score on test set: honest estimate for new photos\"]\n    C --> E\n```\n\nSo for model A, the fix is to make it learn better, not to test it on the same photos. You can:\n\n- Gather more training photos that vary in lighting, angle and damage type, so it cannot rely on a few exact pictures.\n- Use **augmentation**, which means creating altered copies of each training photo by flipping, cropping or changing the brightness.\n- Simplify the model, or stop training earlier, so it has less room to memorise.\n\nThen check it on the test set, which stays untouched. If you need to make many choices by comparing scores, set aside a third group, a **validation set**, for those comparisons, and keep the test set for one final check. The 28-point gap between 99% and 71% is the overfitting signal. Your aim is to shrink that gap while the test score goes up.\n\nYour team has 3,000 labelled parcel photos. A colleague trains a model on all 3,000 and reports 97% accuracy, tested on those same 3,000 photos. Another option holds 600 photos back and trains on the other 2,400. Which number would you report to your manager, and what would you expect to happen to the 97% once the model starts sorting tomorrow's parcels?"
+ },
+ {
+  "n": 35,
+  "got": "right",
+  "seconds": 4,
+  "reply": "Yes, B. Your reasoning was complete: you named what overfitting is, how you detect it (testing on photos the model has never seen), and what that means for these two models.\n\nOne last point: the training score tells you almost nothing about whether a model works. The gap between training and new-photo accuracy is the signal. Model A's 28-point gap says it memorised its photos. Model B's 2-point gap says it learned something that carries over to parcels it hasn't seen."
+ },
+ {
+  "n": 36,
+  "got": "wrong",
+  "seconds": 9,
+  "reply": "You said you don't know, so let's start from the beginning.\n\nA model learns from **training photos**: the set of labelled parcel photos you show it while it adjusts itself. Once it's trained, you need to check how well it does on photos it has never seen. Those are the **new photos**, sometimes called a held-out or test set. You keep them aside during training so they can act as a fair exam.\n\n**Overfitting** is when a model gets very good at the training photos without getting good at damaged parcels in general. It has effectively memorised the particular photos, including their lighting, backgrounds and quirks, instead of learning what damage looks like. The sign is a large gap between the two scores: high on training, much lower on new.\n\nHere are your two models, with the numbers as a chart. These numbers are made up to illustrate the idea:\n\n```mermaid\nxychart-beta\n    title \"Accuracy on training photos vs new photos (made-up numbers)\"\n    x-axis [\"A: training\", \"A: new\", \"B: training\", \"B: new\"]\n    y-axis \"Accuracy (%)\" 0 --> 100\n    bar [99, 71, 88, 86]\n```\n\n- **Model A** scores 99% on training photos and 71% on new ones. That 28-point gap is the warning sign. It has memorised its training set. On the photos it actually has to sort, it will often be wrong.\n- **Model B** scores 88% on training and 86% on new. The gap is only 2 points, so what it learned on the training photos carries over to photos it hasn't seen. It is the one to put to work, even though its training score is lower.\n\nFor Model A, you would not deploy it. You would try to fix the memorising: add more varied photos (different lighting, angles, parcel types), train for fewer rounds, or use a simpler model. Then you check again on new photos.\n\nHere is a new case. Suppose you trained a model on photos taken in one warehouse under bright white lights. It scores 97% on its held-out photos, which were also taken in that warehouse. You then test it on photos from a delivery depot at dusk, and it scores 58%. Its held-out score looked excellent, so what do you think it learned, and what would you change about the training photos to find out whether it really learned damage?"
+ },
+ {
+  "n": 37,
+  "got": "right",
+  "seconds": 3,
+  "reply": "Your answer is right, and your reasoning covers both halves: the index on email turns a scan of 10 million rows into a jump to one customer's rows, and each extra index is extra work on every save.\n\nOne point to add: the cost of an index is paid on writes, but the database also keeps the index on disk, so a full index on every column multiplies storage as well. Choosing indexes means matching them to the queries you actually run.\n\nNext, a situation you have not seen yet. The app now also needs to show a customer's orders from the last 30 days, sorted by date, and the team is debating whether to add a second index on `order_date`, or a single index on `(email, order_date)`. Which would you pick for that query, and what would the composite index do for the saving-orders speed compared with two separate indexes? Explain why.\n\n*Also uses: Why some text needs more tokens (concept 2), which you were unsure of.* — no, that is not needed here."
+ },
+ {
+  "n": 38,
+  "got": "right",
+  "seconds": 5,
+  "reply": "Right. You reached it by weighing both sides: the email index makes each lookup go straight to the customer's rows, and every index adds work to each save. You also saw that an index on a column nobody searches by pays the write cost for no read benefit.\n\nThe last insight is the ratio. Your app does thousands of lookups a minute but only a few saves a second, so the small extra cost per save is far outweighed by the speed gain on every lookup. Indexes also take disk space, so the all-columns option costs storage as well as write speed."
+ },
+ {
+  "n": 39,
+  "got": "wrong",
+  "seconds": 13,
+  "reply": "Your choice of the email index is right, but the reason is wrong. A table can have many indexes at once.\n\nThe step that's wrong is \"a table can have just one index at a time.\" Each index is a separate structure: a sorted copy of one column (or a few columns) with pointers back to the rows. The rows stay where they are, and each index sits alongside them. An orders table can have an index on email, another on order date, and another on status, all at the same time. For each query, the database chooses which index, if any, to use.\n\nSo the other indexes are not ignored. They simply aren't used by the email lookups. A query that filters on `status` would use a `status` index if one existed.\n\nA library card catalogue shows the trade-off. The library keeps one drawer sorted by title, another by author, and another by subject. Each extra drawer speeds up one more kind of search. But when a new book arrives, a librarian must file a card in every drawer. Saving an order works the same way. The database writes the row once, then adds one entry to each index on the table.\n\nApplied to your orders table:\n\n- **Email index only:** An email lookup jumps straight to the matching orders. Each saved order costs one extra index write.\n- **An index on every column:** Email lookups are no faster than with the email index alone, because the other indexes don't help them. Each saved order now writes to every index. If the table had 8 columns, that's 8 index writes per order, plus the extra disk space and upkeep.\n\nThe email index is the better choice because it helps the query the app actually runs and adds only one index write per save.\n\nNow a new case. The report team wants an index on `status`, a column that holds only three values: `pending`, `shipped` and `returned`. Predict what that index does to the app's email lookups and to the time it takes to save a new order."
+ },
+ {
+  "n": 40,
+  "got": "skip",
+  "seconds": 1,
+  "reply": "Skipping is fine. Here's the next concept."
+ }
+]
