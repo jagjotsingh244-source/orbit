@@ -256,7 +256,7 @@ The picture shows only the main fields.
 - **On every push,** GitHub checks the types and runs all tests. They use a fake coding agent, so they cost nothing and always give the same result.
 - **What each call receives is tested,** not only what comes back. One test reads the logged requests and fails if another concept's chat gets in.
 - **The real app is opened** for the sealed-frame test.
-- **The riskiest prompt was tried before its screen was built.** Atlas's "what to learn next" ran [seven times on real models](docs/evals/second-brain-next/README.md), and an option it never used was cut.
+- **One prompt was tried before its screen was built.** Atlas's "what to learn next" ran [seven times on real models](docs/evals/second-brain-next/README.md), and an option it never used was cut.
 
 ## How Claude helped
 
@@ -264,7 +264,7 @@ I built Orbit with Claude Code. I decided what the product does and why, agreed 
 
 ## Known limits
 
-- **The judge is a model, and it can be wrong.** It can pass a weak answer or hold back a good one, and I haven't measured how often. You can always answer again or skip.
+- **The judge is a model, and it can be wrong.** It can pass a weak answer or hold back a good one, and I haven't measured how often with real learners. You can always answer again or skip.
 - **I haven't measured learning.** I believe that people remember more this way, but I have no test that shows it.
 - **It needs a paid coding agent,** and uses its limits. The app can't show how much is left.
 - **Keyword search misses other wording,** as said above.
