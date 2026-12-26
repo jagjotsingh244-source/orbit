@@ -1,0 +1,80 @@
+// How things look on the map, and what the colours mean.
+specification {
+  element person {
+    notation "A person"
+    style {
+      shape person
+      color muted
+      size small
+      textSize large
+      padding small
+    }
+  }
+  element outside {
+    notation "Someone else's system"
+    style {
+      color muted
+      size small
+      textSize large
+      padding small
+    }
+  }
+  element system {
+    notation "Orbit"
+  }
+  element group {
+    notation "Boxes that belong together"
+  }
+  element box {
+    notation "One part of Orbit"
+    style {
+      color primary
+      size small
+      textSize large
+      padding small
+    }
+  }
+  element support {
+    notation "Works on its own, beside the lessons"
+    style {
+      color slate
+      size small
+      textSize large
+      padding small
+    }
+  }
+  element moment {
+    notation "Something the learner goes through"
+    style {
+      color primary
+      size small
+      textSize large
+      padding small
+    }
+  }
+  element saved {
+    notation "A file on your computer"
+    style {
+      color primary
+      size small
+      textSize large
+      padding small
+    }
+  }
+
+  // The first box asks or hands over something, and gets an answer back.
+  relationship handover {
+    line solid
+    color gray
+  }
+  // What happens next.
+  relationship next {
+    line solid
+    color gray
+  }
+  // Going round again, after a miss.
+  relationship again {
+    line dashed
+    color amber
+  }
+}
