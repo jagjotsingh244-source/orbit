@@ -256,21 +256,7 @@ The picture shows only the main fields.
 - **On every push,** GitHub checks the types and runs all tests. They use a fake coding agent, so they cost nothing and always give the same result.
 - **What each call receives is tested,** not only what comes back. One test reads the logged requests and fails if another concept's chat gets in.
 - **The real app is opened** for the sealed-frame test.
-- **The prompts are tested apart from the code,** with real model calls.
-
-### Does it judge reasoning well?
-
-Everything depends on the mark, so I test it. [40 learner answers](docs/evals/reasoning-judge/CASES.md) to 10 questions go through the app's own code and prompts. They include lucky guesses, confident mistakes, half-right answers and good answers in rough English.
-
-| Model | Same mark | Sound reasoning let through | Everything else held back |
-|---|---|---|---|
-| Opus | 40 of 40 | 16 of 16 | 24 of 24 |
-| Sonnet | 40 of 40 | 16 of 16 | 24 of 24 |
-| Haiku | 37 of 40 | 16 of 16 | 23 of 24 |
-
-Haiku's worst miss was passing someone who only repeated the lesson back. So I would keep teaching on one of the bigger two, and use a lighter model only for the light jobs.
-
-**What these numbers don't show:** the set is too easy for the two bigger models. The answers and the marks were drafted with Claude, and I am still checking the marks. Real learners are messier. The [eval's page](docs/evals/reasoning-judge/README.md) has the details.
+- **The riskiest prompt was tried before its screen was built.** Atlas's "what to learn next" ran [seven times on real models](docs/evals/second-brain-next/README.md), and an option it never used was cut.
 
 ## How Claude helped
 
@@ -278,7 +264,7 @@ I built Orbit with Claude Code. I decided what the product does and why, agreed 
 
 ## Known limits
 
-- **The judge is a model, and it can be wrong.** 40 made-up answers show that the basics work. They don't show how it does on every subject, or with real learners.
+- **The judge is a model, and it can be wrong.** It can pass a weak answer or hold back a good one, and I haven't measured how often. You can always answer again or skip.
 - **I haven't measured learning.** I believe that people remember more this way, but I have no test that shows it.
 - **It needs a paid coding agent,** and uses its limits. The app can't show how much is left.
 - **Keyword search misses other wording,** as said above.
@@ -291,7 +277,7 @@ I built Orbit with Claude Code. I decided what the product does and why, agreed 
 This is built for one person on one computer. For a company that trains 2,000 people I would change:
 
 1. **An API next to the coding agent,** with the company's own key. Only the runner changes. It brings replies with a guaranteed shape, a cost per learner, and one behaviour instead of three.
-2. **The judge test in the release process.** Real answers, with permission, marked by two people. A prompt that scores lower doesn't ship.
+2. **A test for the judge.** Real answers, with permission, marked by two people. A prompt that agrees with them less often doesn't ship.
 3. **A learning test.** Ask again after a week, and compare with people who only read the material.
 4. **Shared course files,** read once for everybody, with search by meaning added to search by keyword.
 5. **A signed app** that the IT team can install, with the settings chosen by them.

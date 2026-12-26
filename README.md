@@ -95,7 +95,7 @@ Here is what that looks like. The concept is why some text costs an AI model mor
 >
 > **Orbit:** You're right that Asha's label costs more, even though it is much shorter. The reason is different, though. Meera charges for each press of a stamp, so a big "X" and a small "x" cost the same: one press each. When something is built from ready-made pieces, the cost depends on how many pieces it takes, not on how long it looks. […] Now suppose Meera also buys ready-made stamps for common parts of words, such as "un", "help", "ful" and "ing". […]
 
-Orbit's answer is a real one, shortened, from [the test below](#does-it-judge-reasoning-well). A quiz would have marked this answer right and moved on.
+Orbit's answer is a real one, shortened. A quiz would have marked this answer right and moved on.
 
 **Then, the lesson.**
 
@@ -146,18 +146,6 @@ Atlas changes only when you press **Update**, because that uses your subscriptio
 **It uses the subscription you already have.** Every reply is one run of Claude Code, Codex or Antigravity. In **Settings** you pick which one, its model and how hard it thinks. Light jobs, such as outlining a concept, run on a lighter model so they cost less. High and Max thinking use much more of your plan.
 
 **Your data stays with you.** The only things that leave your computer are the prompts your coding agent sends to its own provider, the topic words or pages it looks up for a lesson, and a check with GitHub for a new version. Orbit has no server, no account and no tracking. Everything is in `Documents/Orbit`, one folder per goal, as files that you can open, copy or delete.
-
-## Does it judge reasoning well?
-
-Everything depends on that, so I test it. [40 learner answers](docs/evals/reasoning-judge/CASES.md) go through the app's own code and prompts: lucky guesses, confident mistakes, good reasons with a bad fix, the lesson repeated back, and good answers in rough English.
-
-| Model | Same mark as expected | Sound reasoning let through | Everything else held back |
-|---|---|---|---|
-| Opus | 40 of 40 | 16 of 16 | 24 of 24 |
-| Sonnet | 40 of 40 | 16 of 16 | 24 of 24 |
-| Haiku | 37 of 40 | 16 of 16 | 23 of 24 |
-
-**What these numbers don't show:** it is one run each, on answers and marks drafted with Claude, and I am still checking the marks. The set is also too easy for the two bigger models, so it shows that the basics work and not where the limit is. [The eval's page](docs/evals/reasoning-judge/README.md) has the misses, and how to run it yourself.
 
 ## How it is built
 
