@@ -1,0 +1,26 @@
+// What a learner goes through, from a goal to teaching it back.
+model {
+  path = system "One goal, from start to finish" {
+    goal = moment "Your goal" "And your files, if you have any"
+    probe = moment "Probe" "5 to 15 questions, no teaching yet"
+    plan = moment "Plan" "Only what you're missing"
+    concept = group "For every concept in the plan" {
+      style {
+        color sky
+      }
+      story = moment "Story" "The logic, in everyday words"
+      retry = support "Another try" "It fixes the wrong step"
+      lesson = moment "Lesson" "The real terms, with diagrams"
+    }
+    teachback = moment "TeachBack" "You teach a curious beginner"
+    report = moment "Report" "What held up, and what didn't"
+  }
+  path.goal -[next]-> path.probe "one clarifying question"
+  path.probe -[next]-> path.plan "what you know"
+  path.plan -[next]-> path.concept.story "one concept at a time"
+  path.concept.story -[again]-> path.concept.retry "right answer, wrong reason"
+  path.concept.retry -[again]-> path.concept.story "a new question"
+  path.concept.story -[next]-> path.concept.lesson "your reasoning is right"
+  path.concept.lesson -[next]-> path.teachback "every concept done"
+  path.teachback -[next]-> path.report "last round"
+}

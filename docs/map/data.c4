@@ -1,0 +1,25 @@
+// What Orbit saves. Everything is a plain file in Documents/Orbit.
+model {
+  saves = system "Documents/Orbit" {
+    goal = group "One folder for each goal" {
+      style {
+        color sky
+      }
+      sources = saved "Your files" "And their text, cut into passages"
+      answers = saved "Probe" "Every question and your answer"
+      route = saved "Plan" "Concepts, with a tick when done"
+      outlines = saved "Outlines" "What each lesson must cover"
+      chat = saved "Chat" "Every message, saved at once"
+      asides = saved "Side chats" "One for each message you ask about"
+      rounds = saved "TeachBack" "Rounds, marks and the report"
+    }
+    map = saved "Atlas" "Ideas joined across all your goals"
+  }
+  saves.goal.sources -[next]-> saves.goal.answers "help write"
+  saves.goal.answers -[next]-> saves.goal.route "decide"
+  saves.goal.route -[next]-> saves.goal.outlines "one for each concept"
+  saves.goal.route -[next]-> saves.goal.chat "one chat for each concept"
+  saves.goal.chat -[next]-> saves.goal.asides "questions on the side"
+  saves.goal.route -[next]-> saves.goal.rounds "concepts to explain"
+  saves.goal.chat -[next]-> saves.map "what you learned"
+}

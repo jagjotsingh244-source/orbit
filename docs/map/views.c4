@@ -1,0 +1,32 @@
+views {
+  view index {
+    title "1. The whole app"
+    description """
+      Everything inside the dashed frame is Orbit. An arrow means the first box asks for something or hands it over.
+
+      Click the small icon in the corner of a box to see what goes in, what comes out, its main rule and how it can fail. The magnifier on Teach opens the learner's path, and the one on Goal folder shows what is saved.
+    """
+    include
+      learner, agent,
+      orbit, orbit.*,
+      orbit.steps.*,
+      orbit.steps.teach with { navigateTo path },
+      orbit.folder with { navigateTo data }
+    autoLayout TopBottom 80 50
+  }
+
+  view path {
+    title "2. What you go through"
+    description "One goal, from start to finish. The orange arrows are the loop you stay in until your reasoning is right. The lesson checks your reasoning in the same way."
+    include path.*, path.concept.*
+    rank same { path.concept.story, path.concept.retry }
+    autoLayout TopBottom 50 30
+  }
+
+  view data {
+    title "3. What is saved on your computer"
+    description "Everything is a plain file in Documents/Orbit. An arrow means the first one leads to the second."
+    include saves, saves.*, saves.goal.*
+    autoLayout TopBottom 60 30
+  }
+}

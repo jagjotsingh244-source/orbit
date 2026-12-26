@@ -1,0 +1,33 @@
+# Puts the clickable map (docs/map) online with GitHub Pages, again after every change to it on main.
+# It needs Settings > Pages > Source: GitHub Actions, and is skipped until Pages is on.
+name: Map
+on:
+  push:
+    branches: [main]
+    paths: [docs/map/**, .github/workflows/map.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: map
+jobs:
+  publish:
+    if: github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.page.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npx --yes likec4@1.62.0 build docs/map --output site --base /orbit/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: page
+        uses: actions/deploy-pages@v4

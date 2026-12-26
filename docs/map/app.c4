@@ -1,0 +1,179 @@
+// The whole app: who is outside, which boxes Orbit has, and what they hand to each other.
+// Each box is one code folder. The icon in its corner opens its card.
+model {
+  learner = person "You" "Learning something new"
+  agent = outside "AI model" "In your Claude Code, Codex or Antigravity" {
+    description """
+      **Goes in:** one prompt, and only the context this step needs.
+
+      **Comes out:** text, or a last line such as "Answer: wrong".
+
+      **Main rule:** it writes and judges. It never decides which step comes next.
+    """
+  }
+
+  orbit = system "Orbit, on your computer" {
+    window = box "Window" "What you see and type in" {
+      description """
+        **Code:** src/renderer
+
+        **Goes in:** what you type and pick.
+
+        **Comes out:** the chat, the plan, the diagrams and Atlas.
+
+        **Main rule:** it has no way to the internet and can't open your files. It asks Flow for everything.
+
+        **Can fail:** a small interactive written by the model misbehaves, so each one runs sealed off in its own frame.
+      """
+    }
+    flow = box "Flow" "Code decides which step is next" {
+      description """
+        **Code:** src/main/index.ts
+
+        **Goes in:** your message, and the goal's files.
+
+        **Comes out:** the one step to run now.
+
+        **Main rule:** the next step is worked out from the saved files. The model never chooses it.
+
+        **Can fail:** the app closes in the middle of a reply. Your message was saved first, so the same step runs again.
+      """
+    }
+
+    steps = group "The learning steps" {
+      style {
+        color sky
+      }
+      description "Every step reads the goal folder, builds what the model may see, and makes one call at a time."
+      probe = box "Probe" "Finds what you know" {
+        description """
+          **Code:** src/main/probe
+
+          **Goes in:** your goal, and passages from your files.
+
+          **Comes out:** 5 to 15 questions, and your answers to them.
+
+          **Main rule:** it only measures. It shows right or wrong, and teaches nothing yet.
+
+          **Can fail:** the questions come back in the wrong shape. They are refused, and you can try again.
+        """
+      }
+      plan = box "Plan" "The path to your goal" {
+        description """
+          **Code:** src/main/plan
+
+          **Goes in:** your probe answers, and passages from your files.
+
+          **Comes out:** a checklist of concepts, each one after what it builds on.
+
+          **Main rule:** a ticked box is the only record of progress.
+
+          **Can fail:** you don't agree with it. You can ask for a change before you start.
+        """
+      }
+      teach = box "Teach" "A story, then the lesson" {
+        description """
+          **Code:** src/main/teach
+
+          **Goes in:** one concept, its own chat, and the passages about it.
+
+          **Comes out:** a story, then the real lesson, with a question in each.
+
+          **Main rule:** you move on when your reasoning is right. A right answer with a wrong reason is not enough.
+
+          **Can fail:** it marks a good answer wrong. Answer again, or press Skip concept.
+        """
+      }
+      teachback = box "TeachBack" "You teach a beginner" {
+        description """
+          **Code:** src/main/teachback
+
+          **Goes in:** the plan, and your explanations.
+
+          **Comes out:** the beginner's questions, a mark for each concept, and a report.
+
+          **Main rule:** code decides when a round is over, and the final verdict.
+        """
+      }
+    }
+
+    aside = support "Side questions" "Kept out of the lesson" {
+      description """
+        **Code:** src/main/aside
+
+        **Goes in:** your question, and the one message it is about.
+
+        **Comes out:** an answer in a small side window.
+
+        **Main rule:** it never touches the lesson, your progress or Atlas.
+      """
+    }
+    atlas = support "Atlas" "Joins what you learned" {
+      description """
+        **Code:** src/main/knowledge
+
+        **Goes in:** the lessons you finished since the last update.
+
+        **Comes out:** ideas joined across your goals, and what you could learn next.
+
+        **Main rule:** it runs only when you press Update. The lessons never read it.
+      """
+    }
+
+    files = box "Files reader" "Finds the right passages" {
+      description """
+        **Code:** src/main/docs
+
+        **Goes in:** your PDFs, notes, code and photos.
+
+        **Comes out:** the passages that fit this concept, each with its file and page.
+
+        **Main rule:** the app reads your files. The model gets only the passages it is given.
+
+        **Can fail:** a page uses other words for the same thing, because the search goes by keyword.
+      """
+    }
+    folder = box "Goal folder" "Plain files. The memory" {
+      description """
+        **Code:** src/main/storage
+
+        **Goes in:** every message, the moment you send it.
+
+        **Comes out:** exactly where you were.
+
+        **Main rule:** plain files that you can open, copy and delete. There is no database.
+
+        **Can fail:** the app crashes while saving. The new file is written beside the old one first, so nothing is half saved.
+      """
+    }
+    runner = box "Runner" "The only door to the AI" {
+      description """
+        **Code:** src/main/cli
+
+        **Goes in:** a prompt and its context.
+
+        **Comes out:** the reply.
+
+        **Main rule:** every call starts fresh, and can't open your files, write anything or run commands.
+
+        **Can fail:** a call hangs, so it is stopped after 10 minutes and you can try again.
+      """
+    }
+  }
+
+  learner -[handover]-> orbit.window "answers, explains"
+  orbit.window -[handover]-> orbit.flow "your message"
+  orbit.flow -[handover]-> orbit.steps "next step"
+  orbit.flow -[handover]-> orbit.folder "where are we?"
+  orbit.flow -[handover]-> orbit.aside "a question on the side"
+  orbit.flow -[handover]-> orbit.atlas "update the map"
+  orbit.steps.probe -[handover]-> orbit.steps.plan "your gaps"
+  orbit.steps.plan -[handover]-> orbit.steps.teach "one concept"
+  orbit.steps.teach -[handover]-> orbit.steps.teachback "all learned"
+  orbit.steps -[handover]-> orbit.files "which passages?"
+  orbit.steps -[handover]-> orbit.folder "save it all"
+  orbit.steps -[handover]-> orbit.runner "write or judge"
+  orbit.aside -[handover]-> orbit.runner
+  orbit.atlas -[handover]-> orbit.runner
+  orbit.runner -[handover]-> agent "only what this step needs"
+}

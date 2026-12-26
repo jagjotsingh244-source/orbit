@@ -1,4 +1,4 @@
-# Every push: check the types and run all the tests, the sealed-frame test in the real app included.
+# Every push: check the types and the map, and run all the tests, the sealed-frame test in the real app included.
 # The tests use a fake coding agent, so they make no model calls and need no keys.
 name: Checks
 on: push
@@ -21,3 +21,12 @@ jobs:
           sudo chown root:root node_modules/electron/dist/chrome-sandbox
           sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
           xvfb-run -a npm test
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npx --yes likec4@1.62.0 validate docs/map

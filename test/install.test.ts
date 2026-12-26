@@ -70,10 +70,10 @@ test('README shows the probe, teaching and TeachBack (AC-8)', () => {
 
 test('every link and picture in the documents points at something that exists', () => {
   const slug = (h: string) => h.toLowerCase().replace(/[^\w\- ]/g, '').trim().replace(/ /g, '-'); // as GitHub names a heading
-  for (const f of ['README.md', 'ARCHITECTURE.md', 'docs/TOUR.md']) {
+  for (const f of ['README.md', 'ARCHITECTURE.md', 'docs/TOUR.md', 'docs/map/README.md']) {
     const at = new URL(`../${f}`, import.meta.url);
     const md = read(f).replace(/```[\s\S]*?```/g, '');
-    for (const [, to] of md.matchAll(/\]\(([^)\s]+)\)/g)) {
+    for (const [, to] of md.matchAll(/(?:\]\(|(?:href|src|srcset)=")([^)\s"]+)/g)) {
       if (/^https?:/.test(to)) continue;
       const [path, anchor] = to.split('#');
       const file = path ? new URL(path, at) : at;

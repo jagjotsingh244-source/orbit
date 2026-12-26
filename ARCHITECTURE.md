@@ -24,29 +24,21 @@ So far, a few other people and I have used it.
 
 ## Diagram
 
-```mermaid
-flowchart LR
-    You([You])
-    subgraph app [Orbit, on your computer]
-        W[Window<br/>React]
-        F[Flow<br/>which step is next?]
-        C[Context<br/>what may this call see?]
-        R[Runner<br/>one locked-down call]
-        P[Parser<br/>is the reply in shape?]
-        D[(Goal folder<br/>plain files)]
-        W --> F
-        F --> C
-        C --> R
-        P --> D
-        D --> W
-        F -. reads .-> D
-        C -. reads .-> D
-    end
-    M[Claude Code, Codex<br/>or Antigravity]
-    You <--> W
-    R -->|prompt and context| M
-    M -->|reply| P
-```
+<a href="docs/map/whole-app-light.png">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/map/whole-app-dark.png">
+  <img alt="The parts of Orbit: the window, the flow, the learning steps, side questions, Atlas, the files reader, the goal folder and the runner, with you and the AI model outside, and what they ask each other" src="docs/map/whole-app-light.png" width="720">
+</picture>
+</a>
+
+*Click the picture to see it full size.* Everything inside the dashed frame runs on your computer. The blue boxes do the work of a lesson, and the two grey ones inside the frame work beside it. Each arrow starts at the one who asks.
+
+Two things to notice:
+
+- **Flow is code.** It reads the goal folder, works out the next step and runs it. The model is never asked where you are.
+- **The Runner is the only door to the AI,** and each call carries only what that step needs.
+
+A few small links are left out to keep it readable: the first goal and settings, reading photos through the model, what side questions and Atlas save, and the update check. The [map](docs/map/README.md) has a clickable version, with a card for every box.
 
 ### What happens when you answer a story question
 
@@ -194,37 +186,14 @@ One function, `ask()`, hides the differences ([`src/main/cli/index.ts`](src/main
 
 ## Data model
 
-```mermaid
-erDiagram
-    GOAL ||--o{ MESSAGE : "chat.jsonl"
-    GOAL ||--|| PROBE : "probe.json"
-    GOAL ||--|| PLAN : "plan.md"
-    GOAL ||--o{ PASSAGE : "docs.json"
-    PLAN ||--|{ CONCEPT : "one line each"
-    CONCEPT }o--o{ CONCEPT : "builds on"
-    CONCEPT ||--o| OUTLINE : "outlines/"
-    CONCEPT ||--o{ MESSAGE : "its own chat"
-    GOAL ||--o{ TEACHBACK : "teachback/"
-    MESSAGE ||--o| SIDE_CHAT : "aside/"
-    CONCEPT }o--o{ IDEA : "graph.json (Atlas)"
-    MESSAGE {
-        string role
-        string phase
-        int concept
-        int part
-        string answer
-        string sure
-    }
-    CONCEPT {
-        string name
-        string why
-        bool done
-        bool skipped
-        string pages
-    }
-```
+<a href="docs/map/saved-files-light.png">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/map/saved-files-dark.png">
+  <img alt="What Orbit saves: one folder for each goal with your files, the probe, the plan, outlines, chat, side chats and TeachBack, and Atlas beside the goal folders" src="docs/map/saved-files-light.png" width="720">
+</picture>
+</a>
 
-The picture shows only the main fields.
+An arrow means the first one leads to the second. A chat message also carries its concept, its part of the lesson, the mark and how sure you were, so our code can work out every step from the file.
 
 | File | What it holds |
 |---|---|
