@@ -42,23 +42,14 @@ A few small links are left out to keep it readable: the first goal and settings,
 
 ### What happens when you answer a story question
 
-```mermaid
-sequenceDiagram
-    participant Y as You
-    participant O as Our code
-    participant D as Goal folder
-    participant M as AI model
-    Y->>O: "Asha's label costs more, because capitals use more ink" (Fairly sure)
-    O->>D: Save the message
-    O->>D: Which concept, which stage, how many misses?
-    O->>O: Build the context: goal, plan, this story, "if wrong: twist"
-    O->>M: Context and the Reply section of story.md
-    M-->>Y: The reply, word by word
-    M-->>O: The last line: "Answer: wrong"
-    O->>O: Take that line off the reply
-    O->>D: Save the reply, marked wrong
-    O-->>Y: The correction, and a new question on the same idea
-```
+<a href="docs/diagrams/one-answer-light.png">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/one-answer-dark.png">
+  <img alt="One answer, step by step: our code saves your message, reads where you are, builds the context and asks the AI model. The reply comes back with a mark on its last line. Code reads the mark, saves the reply, and picks the next step" src="docs/diagrams/one-answer-light.png" width="860">
+</picture>
+</a>
+
+Read it from top to bottom. A solid arrow asks or sends, and a dashed arrow is a reply. The answer in this example is right, but its reason is not, so the mark is "wrong".
 
 If the mark had been `right`, our code would have asked for the technical lesson straight away. The model never chooses that. It only gives the mark.
 
