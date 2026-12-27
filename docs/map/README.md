@@ -1,6 +1,6 @@
 # The map
 
-Three pictures of Orbit, made with [LikeC4](https://likec4.dev). The [README](../../README.md) and [ARCHITECTURE.md](../../ARCHITECTURE.md) show them as images. Here is how to open the clickable version.
+A clickable version of the three diagrams in the [README](../../README.md) and [ARCHITECTURE.md](../../ARCHITECTURE.md), made with [LikeC4](https://likec4.dev). Every main part has a card with its details.
 
 ## Open it
 
@@ -31,6 +31,7 @@ npx likec4@1.62.0 start docs/map
 | `app.c4`, `path.c4`, `data.c4` | The boxes and arrows of each picture |
 | `views.c4` | The pictures |
 | `look.c4` | Shapes and colours |
-| `*.png` | The images in the documents, light and dark. Export them again after a change |
 
 Every push checks that the map has no mistakes. A change on `main` also updates the online map.
+
+The hand-drawn pictures in the documents are in [`docs/diagrams`](../diagrams). To change one, open its `.excalidraw` file at [excalidraw.com](https://excalidraw.com), then export it again as a light and a dark PNG. Change the map here too, so both say the same.

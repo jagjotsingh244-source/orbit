@@ -28,14 +28,14 @@ Every learning goal is one chat in the sidebar. A ring round its colour shows ho
 
 You start by typing a goal, such as "Understand Kubernetes for my new job". You can add your own files: PDFs, notes, code, transcripts, and photos of handwritten pages.
 
-<a href="docs/map/learners-path-light.png">
+<a href="docs/diagrams/learners-path-light.png">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/map/learners-path-dark.png">
-  <img alt="One goal from start to finish: probe, plan, then a story and a lesson for every concept, then TeachBack and a report. A right answer with a wrong reason leads to another try" src="docs/map/learners-path-light.png" width="480">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/learners-path-dark.png">
+  <img alt="One goal from start to finish: probe, plan, then a story and a lesson for every concept, then TeachBack and a report. A right answer with a wrong reason leads to another try" src="docs/diagrams/learners-path-light.png" width="860">
 </picture>
 </a>
 
-The orange loop is the heart of it: you stay there until your reasoning is right, not only your answer. The lesson checks your reasoning in the same way.
+The loop through **Another try** is the heart of it: you stay there until your reasoning is right, not only your answer.
 
 ### 1. Probe: finding where you are
 
@@ -161,7 +161,7 @@ Atlas changes only when you press **Update**, because that uses your subscriptio
 The short version: **code runs the app, and the model is asked for judgment.** The code reads the goal's files, works out which step comes next, builds exactly what the model may see, and makes one call. The model writes and judges. It never decides where you are, when a concept is finished, or what the verdict is.
 
 - [ARCHITECTURE.md](ARCHITECTURE.md): the diagrams, the main decisions and their trade-offs, what happens when something breaks, the known limits, and what I would change for a real rollout.
-- [The map](docs/map/README.md): the same diagrams, clickable, with a card for every part.
+- [The map](docs/map/README.md): the same three diagrams in a clickable version, with a card for every part.
 - [`prompts/`](prompts): every prompt as a readable file. What you read there is what the model gets.
 - [SPEC.md](SPEC.md): the requirements. [docs/DESIGN.md](docs/DESIGN.md) and [docs/ATLAS.md](docs/ATLAS.md): the design.
 
