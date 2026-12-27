@@ -24,14 +24,14 @@ So far, a few other people and I have used it.
 
 ## Diagram
 
-<a href="docs/map/whole-app-light.png">
+<a href="docs/diagrams/whole-app-light.png">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/map/whole-app-dark.png">
-  <img alt="The parts of Orbit: the window, the flow, the learning steps, side questions, Atlas, the files reader, the goal folder and the runner, with you and the AI model outside, and what they ask each other" src="docs/map/whole-app-light.png" width="720">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/whole-app-dark.png">
+  <img alt="The parts of Orbit: the window, the flow, the learning steps, side questions, Atlas, the files reader, the goal folder and the runner, with you and the three coding agents, and what they ask each other" src="docs/diagrams/whole-app-light.png" width="860">
 </picture>
 </a>
 
-*Click the picture to see it full size.* Everything inside the dashed frame runs on your computer. The blue boxes do the work of a lesson, and the two grey ones inside the frame work beside it. Each arrow starts at the one who asks.
+*Click the picture to see it full size.* Pink is yours: you, and the coding agent you already have. Blue is Orbit's code, which runs on your computer. The two striped boxes work beside the lesson. Each arrow starts at the one who asks.
 
 Two things to notice:
 
@@ -186,10 +186,10 @@ One function, `ask()`, hides the differences ([`src/main/cli/index.ts`](src/main
 
 ## Data model
 
-<a href="docs/map/saved-files-light.png">
+<a href="docs/diagrams/saved-files-light.png">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/map/saved-files-dark.png">
-  <img alt="What Orbit saves: one folder for each goal with your files, the probe, the plan, outlines, chat, side chats and TeachBack, and Atlas beside the goal folders" src="docs/map/saved-files-light.png" width="720">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/saved-files-dark.png">
+  <img alt="What Orbit saves: one folder for each goal with your files, the probe, the plan, outlines, chat, side chats and TeachBack, and Atlas beside the goal folders" src="docs/diagrams/saved-files-light.png" width="860">
 </picture>
 </a>
 
