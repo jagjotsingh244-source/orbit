@@ -26,6 +26,12 @@ jobs:
         with:
           node-version: 24
       - run: npx --yes likec4@1.62.0 build docs/map --output site --base /orbit/
+      # The map drawn from the code is kept in the branch gh-pages. It goes online next to this one, at /orbit/floorplan/.
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: drawn
+      - run: cp -R drawn/floorplan site/floorplan
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
