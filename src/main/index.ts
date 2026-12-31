@@ -11,7 +11,7 @@ import { type Cli, ask, choose, clis, efforts, models, okModel, version } from '
 import { addMessage, appChoice, appCli, appCliPath, carryOver, createGoal, saveSettings, lastGoal, listGoals, oldRoot, openGoal, renameGoal, setLastGoal, defaultRoot as root } from './storage/index.ts';
 import { type Call, readProbe, recordAnswer, section } from './probe/index.ts';
 import { docs, filesNow, readable, setEyes } from './docs/index.ts';
-import { advance, changePlan, evidence, readPlan } from './plan/index.ts';
+import { advance, changePlan, evidence, lookPlan, readPlan } from './plan/index.ts';
 import { forget, ideaCount, know, knowledge, markdown, remove as removeConcept, removeGoal, test, update } from './knowledge/index.ts';
 import { current, partsNow, readOutline, skip, start, teach, waiting } from './teach/index.ts';
 import { again, attempts, begin, now, reached, teachback, waiting as backWaiting } from './teachback/index.ts';
@@ -57,15 +57,16 @@ ipcMain.handle('save-settings', async (_e, s: { cli: Cli; model?: string; effort
 // The probe's correct answers are sent only for questions already answered.
 function state(current = lastGoal(root)) {
   const probe = current ? readProbe({ root, slug: current }) : undefined;
-  const plan = current ? readPlan({ root, slug: current }) : undefined;
+  const { plan, broken } = current ? lookPlan({ root, slug: current }) : {};
   return {
     goals: listGoals(root).map(({ slug, goal }) => ({ slug, goal, ...summary(slug) })), ideas: ideaCount(root), current, cli: appCli(root), ...appChoice(root), busy: current ? busy.has(current) : false,
     ...(current ? openGoal(root, current) : {}),
     probe: probe && { total: probe.questions.length, answers: probe.answers,
       questions: probe.questions.map((q, i) => (i < probe.answers.length ? q : { ...q, answer: undefined })) },
     plan: plan && probe ? evidence(plan, probe) : plan,
+    broken, // why plan.md can't be read, when it can't: the goal waits until the learner fixes it
     // parts: the concept now's parts and which is taught; outlines: each concept's part names, once outlined.
-    teach: current ? { concept: conceptNow(current), waiting: waiting({ root, slug: current }), parts: partsNow({ root, slug: current }),
+    teach: broken ? { concept: -1, waiting: false, outlines: [] } : current ? { concept: conceptNow(current), waiting: waiting({ root, slug: current }), parts: partsNow({ root, slug: current }),
       outlines: plan?.concepts.map((k, i) => readOutline({ root, slug: current }, i, k.name)?.map((p) => p.name) ?? null) ?? [] } : undefined,
     teachback: current ? { ...now({ root, slug: current }), waiting: backWaiting({ root, slug: current }) } : undefined,
     files: current ? filesNow({ root, slug: current }) : undefined,
@@ -73,7 +74,7 @@ function state(current = lastGoal(root)) {
 }
 // The sidebar's orbit: concepts learned of the plan's, and whether a report reached the goal.
 function summary(slug: string) {
-  const concepts = readPlan({ root, slug })?.concepts ?? [];
+  const concepts = lookPlan({ root, slug }).plan?.concepts ?? [];
   return { done: concepts.filter((k) => k.done).length, total: concepts.length, reached: reached({ root, slug }) };
 }
 const conceptNow = (slug: string) => current(readPlan({ root, slug }));

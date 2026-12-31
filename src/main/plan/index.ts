@@ -53,7 +53,7 @@ export function parsePlan(md: string, map: string[] = []): Plan {
       continue;
     }
     const m = l.match(line);
-    if (!m) throw new Error(`The plan came back in the wrong shape ("${l}"). Try again.`);
+    if (!m) throw new Error(`The plan came back in the wrong shape ("${l}"). Try again.`, { cause: l });
     const long = map.find((n) => n.length > m[2].length && `${m[2]}: ${m[3]}`.startsWith(n + ': '));
     let [name, why] = long ? [long, `${m[2]}: ${m[3]}`.slice(long.length + 2)] : [m[2], m[3]];
     const tag = m[1] === 'x' ? why.match(/\s*\((already known|skipped)\)$/) : null;
@@ -66,7 +66,7 @@ export function parsePlan(md: string, map: string[] = []): Plan {
     concepts.push({ name, why, done: m[1] === 'x', known: tag?.[1] === 'already known', skipped: tag?.[1] === 'skipped', after,
       ...(pages?.[1].trim() ? { pages: pages[1].trim() } : {}) });
   }
-  if (!title || !concepts.length) throw new Error('The plan came back in the wrong shape. Try again.');
+  if (!title || !concepts.length) throw new Error('The plan came back in the wrong shape. Try again.', { cause: title ? '' : lines[0] });
   return { title, ...(depth ? { depth } : {}), concepts, ...(left.length ? { left } : {}), ...(reasons.length ? { reasons } : {}) };
 }
 
@@ -84,8 +84,21 @@ export function tick(g: { root: string; slug: string }, i: number, skipped = fal
   writeFileSync(planFile(g), planMd(plan));
   return plan;
 }
-export const readPlan = (g: { root: string; slug: string }): Plan | undefined =>
-  existsSync(planFile(g)) ? parsePlan(readFileSync(planFile(g), 'utf8'), readProbe(g)?.concepts) : undefined;
+// The learner may edit plan.md by hand. A line that can't be read throws, naming it, so nothing goes on
+// from a plan half understood and the file, the only progress record, is never written over.
+export function readPlan(g: { root: string; slug: string }): Plan | undefined {
+  if (!existsSync(planFile(g))) return undefined;
+  const md = readFileSync(planFile(g), 'utf8').replaceAll('\r\n', '\n'), map = readProbe(g)?.concepts; // some editors save Windows line ends
+  try { return parsePlan(md, map); } catch (e) {
+    const l = (e as Error).cause;
+    throw new Error(`Orbit can't read ${l ? `this line in this goal's plan.md: "${l}"` : "this goal's plan.md"}. The file needs a "# Plan: …" title, ` +
+      'then a line like "- [ ] Name: why" for each concept. Fix it there, then try again. Orbit hasn\'t changed the file.');
+  }
+}
+// For showing goals, all of them at once: one unreadable plan is its message, never an error that stops the rest.
+export function lookPlan(g: { root: string; slug: string }): { plan?: Plan; broken?: string } {
+  try { return { plan: readPlan(g) }; } catch (e) { return { broken: (e as Error).message }; }
+}
 
 // What the plan's calls receive (prompts/plan.md "What the call receives").
 async function planContext(c: Call): Promise<{ context: string; concepts: string[] }> {

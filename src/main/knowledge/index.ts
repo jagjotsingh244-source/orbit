@@ -14,7 +14,7 @@ import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { ask, type Cli } from '../cli/index.ts';
 import { rank } from '../docs/index.ts';
-import { readPlan } from '../plan/index.ts';
+import { lookPlan, readPlan } from '../plan/index.ts';
 import { section } from '../probe/index.ts';
 import { conceptChat } from '../teach/index.ts';
 import { type Goal, goalDir, label, listGoals, openGoal, readJson, writeJson } from '../storage/index.ts';
@@ -179,7 +179,7 @@ function redo(old: Store): Store {
 function pending(root: string, s: Store) {
   return listGoals(root).flatMap(({ slug }) => {
     const chat = openGoal(root, slug).chat;
-    return (readPlan({ root, slug })?.concepts ?? []).flatMap((k, i) => k.done && !k.skipped && !s.covered[slug]?.includes(i) &&
+    return (lookPlan({ root, slug }).plan?.concepts ?? []).flatMap((k, i) => k.done && !k.skipped && !s.covered[slug]?.includes(i) &&
       conceptChat(chat, i).some((m) => m.role === 'tutor') ? [{ slug, i, name: k.name }] : []);
   });
 }
@@ -188,7 +188,7 @@ const pendingNow = (root: string, s: Store) => pending(root, s.version === VERSI
 // Concepts the opening questions showed the learner already knew: they count as known,
 // so Next never sends the learner to learn them.
 const knownConcepts = (root: string) => listGoals(root).flatMap(({ slug }) => {
-  const plan = readPlan({ root, slug });
+  const plan = lookPlan({ root, slug }).plan;
   return [...(plan?.concepts ?? []).filter((k) => k.known).map((k) => k.name), ...(plan?.left ?? []).map((k) => k.name)];
 });
 
@@ -356,7 +356,7 @@ function aside(root: string, s: Store): string {
 async function ahead(c: Ctx): Promise<void> {
   const s = read(c.root);
   if (!s.ideas.length) return;
-  const goals = listGoals(c.root).map(({ slug, goal }) => ({ slug, goal, plan: readPlan({ root: c.root, slug }) }));
+  const goals = listGoals(c.root).map(({ slug, goal }) => ({ slug, goal, plan: lookPlan({ root: c.root, slug }).plan }));
   const chats = goals.map(({ slug, goal, plan }) => `Chat ${slug}: ${goal.title}\n` + (plan?.concepts ?? []).map((k, i) =>
     `  ${i + 1}. ${k.name} (${k.known ? 'already known' : k.skipped ? 'skipped' : k.done ? 'taught' : 'not taught yet'})`).join('\n') +
     `\n  Ideas it taught: ${s.ideas.filter((n) => n.from.includes(slug)).map((n) => `${n.id} ${n.name}`).join('; ') || '(none yet)'}`).join('\n\n');
@@ -426,7 +426,7 @@ export function forget(root: string, id: string): void {
 // Counted here, with no model call, so a test passed or a goal deleted shows at once.
 export function nextOf(root: string, s: Store): Next[] {
   const live = new Set(s.ideas.map((n) => n.id)), goals = listGoals(root).map((g) => g.slug);
-  const had = [...s.ideas.flatMap((n) => [n.name, ...n.aliases]), ...goals.flatMap((slug) => (readPlan({ root, slug })?.concepts ?? []).map((k) => k.name))];
+  const had = [...s.ideas.flatMap((n) => [n.name, ...n.aliases]), ...goals.flatMap((slug) => (lookPlan({ root, slug }).plan?.concepts ?? []).map((k) => k.name))];
   const out: Next[] = [];
   for (const n of s.next ?? []) {
     if (!goals.includes(n.goal) || gone(s, n.goal, n.name) || had.some((h) => alike(h, n.name))) continue;
@@ -439,7 +439,7 @@ export function nextOf(root: string, s: Store): Next[] {
 
 // What each goal's plan still teaches: the chat's job, so a planet only counts it (decision 10).
 function comingOf(root: string, s: Store): Coming[] {
-  return listGoals(root).flatMap(({ slug }) => (readPlan({ root, slug })?.concepts ?? []).filter((k) => !k.done && !k.known && !k.skipped)
+  return listGoals(root).flatMap(({ slug }) => (lookPlan({ root, slug }).plan?.concepts ?? []).filter((k) => !k.done && !k.known && !k.skipped)
     .map((k) => { const subject = s.subjects?.[k.name.toLowerCase()]; return { goal: slug, name: k.name, ...(subject ? { subject } : {}) }; }));
 }
 
@@ -461,7 +461,7 @@ function taughtBack(root: string, s: Store): Store {
   };
   const names = new Map<string, string[]>();
   const name = (slug: string, i: number) => {
-    if (!names.has(slug)) names.set(slug, existsSync(join(root, slug, 'goal.json')) ? (readPlan({ root, slug })?.concepts ?? []).map((k) => k.name) : []);
+    if (!names.has(slug)) names.set(slug, existsSync(join(root, slug, 'goal.json')) ? (lookPlan({ root, slug }).plan?.concepts ?? []).map((k) => k.name) : []);
     return names.get(slug)![i];
   };
   return { ...s, ideas: s.ideas.map((n) => !n.notes ? n : { ...n, notes: n.notes.map((x) => {
