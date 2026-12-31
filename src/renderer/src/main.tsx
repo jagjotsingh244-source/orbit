@@ -27,6 +27,7 @@ type Shown = Omit<Question, 'answer'> & { answer?: Question['answer'] };
 interface State {
   goals: { slug: string; goal: Goal; done: number; total: number; reached: boolean }[]; ideas: number; current?: string; cli: string; model?: string; effort?: string; light?: string; goal?: Goal; chat?: Message[];
   probe?: { total: number; answers: Answer[]; questions: Shown[] }; plan?: Plan;
+  broken?: string; // plan.md can't be read: which line, and what to do
   // concept: plan index being taught, -1 when none; parts: its parts and the one taught now (prompts/outline.md);
   // outlines: each concept's part names, null before it is outlined
   teach?: { concept: number; waiting: boolean; parts?: { names: string[]; now: number }; outlines: (string[] | null)[] };
@@ -128,7 +129,7 @@ function App() {
   const probe = s?.probe;
   const teaching = s?.goal?.phase === 'teach';
   const back = s?.goal?.phase === 'teachback';
-  const waiting = !!s?.current && ((s.goal?.phase === 'probe' && (
+  const waiting = !!s?.current && !s.broken && ((s.goal?.phase === 'probe' && (
     !chat.some((m) => m.role === 'tutor') || (!probe && clarified(chat)) ||
     (!!probe && probe.answers.length === probe.total && shown === undefined))) || (teaching && !!s.teach?.waiting) || (back && !!s.teachback?.waiting));
   useEffect(() => {
@@ -221,8 +222,8 @@ function App() {
   const concept = s.teach?.concept ?? -1;
   const skipHere = skipping?.slug === s.current;
   const tb = s.teachback;
-  const reviewing = s.goal?.phase === 'plan'; // plan review: type a change, or start learning (prompts/plan.md "Review")
-  const composer = !skipHere && (reviewing || (s.goal?.phase === 'probe' && chat.some((m) => m.role === 'tutor') && !clarified(chat)) ||
+  const reviewing = s.goal?.phase === 'plan' && !s.broken; // plan review: type a change, or start learning (prompts/plan.md "Review")
+  const composer = !skipHere && !s.broken && (reviewing || (s.goal?.phase === 'probe' && chat.some((m) => m.role === 'tutor') && !clarified(chat)) ||
     (teaching && concept >= 0 && !s.teach!.waiting) || (back && tb!.started && tb!.round >= 0 && !tb!.waiting));
   const thinking = back ? (!tb!.attempt || tb!.reported ? 'Planning your TeachBack…'
       : tb!.round < 0 ? 'Writing your report…' : `${tb!.beginner?.name ?? 'Your beginner'} is thinking…`)
@@ -420,12 +421,13 @@ function App() {
             })}
             {chat.map((m, i) => m.phase !== 'probe' && say(m, i))}
             {reviewing && !working && <div className="row start"><button className="primary" onClick={startLearning}>Start learning</button></div>}
-            {back && tb!.attempt > 0 && !tb!.started && !working && <TeachBackStart rounds={tb!.rounds} concepts={plan?.concepts.length ?? 0} onStart={beginRound} />}
-            {back && tb!.reported && !working && <div className="row start"><button className="primary" onClick={newTeachBack}>New TeachBack</button></div>}
+            {back && !s.broken && tb!.attempt > 0 && !tb!.started && !working && <TeachBackStart rounds={tb!.rounds} concepts={plan?.concepts.length ?? 0} onStart={beginRound} />}
+            {back && !s.broken && tb!.reported && !working && <div className="row start"><button className="primary" onClick={newTeachBack}>New TeachBack</button></div>}
             {working && (liveText ? (<div className="turn">
               {fresh ? head(concept) : lessonNext && head(concept, s.teach!.parts?.now ?? 0)}
               <Rich text={liveText} slug={s.current!} className={'tutor rich' + (fresh ? ' story' : '')} live />
             </div>) : <Waiting key={chat.length + thinking} text={thinking} step={step?.slug === s.current ? step.step : undefined} />)}
+            {s.broken && <p className="error">{s.broken} <button className="link" onClick={() => open(s.current)}>Try again</button></p>}
             {error && <p className="error">{error} <button className="link" onClick={() => setError(undefined)}>Try again</button></p>}
             <div ref={end} />
           </div>

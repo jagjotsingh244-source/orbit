@@ -206,6 +206,7 @@ An arrow means the first one leads to the second. A chat message also carries it
 | The coding agent fails or your limit is reached | Its own message and **Try again** | Nothing moves. The step still waits |
 | The app closes in the middle of a reply | The same screen when you reopen it | Your message was saved first, so the call runs again |
 | It crashes just as a concept is finished | The next concept | The box is ticked before the reply is saved |
+| You edit `plan.md` and a line can't be read | A message with that line, in that goal only | The file is left as it is. The goal waits until the line is fixed, and your other goals go on |
 | It crashes while saving | Nothing unusual | JSON is written beside the old file, then swapped. A torn last line in the chat is dropped |
 | You're offline | The step fails and waits. Everything saved still opens | The update check tries again later |
 | The tutor marks a good answer wrong | A correction you don't agree with | Answer again, or press **Skip concept**. You are never locked in |
