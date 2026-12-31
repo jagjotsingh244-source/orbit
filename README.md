@@ -6,7 +6,7 @@ A desktop app that teaches you any topic properly, through the coding agent you 
 
 It runs on Claude Code, Codex or Antigravity, on macOS and Windows. There's no account, no API key and no Orbit server, and your goals, plans and chats stay in plain files on your computer.
 
-**Read next:** [How it works](#how-it-works) · [Install](#install) · [ARCHITECTURE.md](ARCHITECTURE.md): how it is built, and why · [The tour](docs/TOUR.md): every step on video, with all its rules
+**Read next:** [How it works](#how-it-works) · [Install](#install) · [ARCHITECTURE.md](ARCHITECTURE.md): how it is built, and why · [The tour](docs/TOUR.md): every step on video, with all its rules · [Clickable map](https://jagjotsingh244-source.github.io/orbit/floorplan/)
 
 ## Why I built it
 
@@ -159,6 +159,8 @@ Atlas changes only when you press **Update**, because that uses your subscriptio
 ## How it is built
 
 The short version: **code runs the app, and the model is asked for judgment.** The code reads the goal's files, works out which step comes next, builds exactly what the model may see, and makes one call. The model writes and judges. It never decides where you are, when a concept is finished, or what the verdict is.
+
+**[Open the clickable map](https://jagjotsingh244-source.github.io/orbit/floorplan/)** in your browser, with nothing to install. It is drawn from the code and reads from left to right, from a goal you type to a map of all you have learned. Click a card to read about it, double-click it to look inside, or press **Flows** to follow one learner step by step.
 
 - [ARCHITECTURE.md](ARCHITECTURE.md): the diagrams, the main decisions and their trade-offs, what happens when something breaks, the known limits, and what I would change for a real rollout.
 - [The map](docs/map/README.md): the same three diagrams in a clickable version, with a card for every part.
